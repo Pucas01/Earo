@@ -1,0 +1,2217 @@
+.wiiu {
+  --u: 12.8px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: url(/tairu/bg.jpg) center / cover #e3eae8;
+  color: #3c3c3c;
+  font-family: "Nintendo", "Trebuchet MS", Arial, sans-serif;
+  text-align: center;
+  line-height: 1.5;
+  transform-origin: 0 0;
+}
+.wiiu.is-front {
+  z-index: 1;
+}
+.wiiu :where(ul, ol) {
+  list-style: none;
+  padding: 0;
+}
+.wiiu :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.wiiu :where(button) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.wiiu :where(h1, h2, h3) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+@font-face {
+  font-family: "Nintendo";
+  src: url("/tairu/fonts/nintendo.woff2") format("woff2");
+  font-display: swap;
+}
+@media (prefers-reduced-motion: reduce) {
+}
+.wiiu .dock,
+.wiiu .pager-dots,
+.wiiu .pager-arrow {
+  display: none;
+}
+.wiiu .dock,
+.wiiu .pager-dots {
+  display: flex;
+}
+.wiiu .pager-arrow {
+  display: block;
+}
+.wiiu .glass {
+  position: relative;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 24px;
+  background: rgba(232, 243, 238, 0.5);
+  background: linear-gradient(
+    rgba(240, 249, 245, 0.62) 50%,
+    rgba(222, 236, 230, 0.5) 50%,
+    rgba(236, 246, 241, 0.58)
+  );
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 8px rgba(255, 255, 255, 0.28),
+    inset 0 0 14px rgba(255, 255, 255, 0.8);
+}
+.wiiu .glass::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border-radius: 17px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+.wiiu .glass::after {
+  content: "";
+  position: absolute;
+  top: 3%;
+  left: 6%;
+  right: 6%;
+  height: 38%;
+  border-radius: 18px 18px 50% 50% / 18px 18px 16px 16px;
+  background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.wiiu :is(a, button).glass:hover,
+.wiiu :is(a, button).glass:focus-visible {
+  z-index: 5;
+  background: #4fcfe9;
+  background: linear-gradient(#86e8f9, #38c1e0 55%, #4acde8);
+  box-shadow:
+    0 0 0 1px #2aa9c8,
+    0 6px 12px rgba(0, 80, 110, 0.4),
+    inset 0 0 0 2px rgba(200, 248, 255, 0.9),
+    inset 0 0 0 8px rgba(255, 255, 255, 0.2),
+    inset 0 0 14px rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+  outline: none;
+}
+.wiiu .glass.tile {
+  transition: transform 0.03s ease-out;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.wiiu .glass.tile::before,
+.wiiu .glass.tile::after {
+  display: none;
+}
+.wiiu :is(a, button).glass.tile:hover,
+.wiiu :is(a, button).glass.tile:focus-visible {
+  background: none;
+  box-shadow: none;
+}
+.wiiu .label {
+  color: #ffffff;
+  text-shadow:
+    0 1px 3px rgba(0, 70, 100, 0.55),
+    0 0 6px rgba(0, 70, 100, 0.3);
+}
+.wiiu .tile-bg {
+  top: -13.99%;
+  left: -12.57%;
+  width: 125.65%;
+  height: 124.35%;
+  background: url(/tairu/tile.png) 0 0 / 100% 100% no-repeat;
+  opacity: 0.86;
+  pointer-events: none;
+}
+.wiiu .sel-frame {
+  opacity: 0;
+  transition: opacity 0.03s ease-out;
+  top: -13.99%;
+  left: -12.57%;
+  width: 125.65%;
+  height: 124.35%;
+  background: url(/tairu/tile-sel-frame.png) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.wiiu :is(a, button).glass:hover .sel-frame,
+.wiiu :is(a, button).glass:focus-visible .sel-frame {
+  opacity: 1;
+}
+.wiiu .open {
+  opacity: 0;
+  transition: opacity 0.03s ease-out;
+  color: #ffffff;
+  text-shadow:
+    -2px 0 #0b4660,
+    2px 0 #0b4660,
+    0 -2px #0b4660,
+    0 2px #0b4660,
+    -2px -2px #0b4660,
+    2px -2px #0b4660,
+    -2px 2px #0b4660,
+    2px 2px #0b4660,
+    -1px -2px #0b4660,
+    1px -2px #0b4660,
+    -1px 2px #0b4660,
+    1px 2px #0b4660,
+    -2px -1px #0b4660,
+    2px -1px #0b4660,
+    -2px 1px #0b4660,
+    2px 1px #0b4660,
+    0 3px 3px rgba(0, 0, 0, 0.4);
+}
+@supports (paint-order: stroke fill) {
+  .wiiu .open {
+    text-shadow: 0 3px 3px rgba(0, 0, 0, 0.35);
+    -webkit-text-stroke: 5px #0b4660;
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+  }
+}
+.wiiu :is(a, button).glass:hover .open,
+.wiiu :is(a, button).glass:focus-visible .open {
+  opacity: 1;
+}
+.wiiu .bubble {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition:
+    opacity 0.03s ease-out,
+    visibility 0.03s;
+  border-radius: 28px;
+  padding: 20px 32px;
+  margin-bottom: 20px;
+  font-size: 38px;
+}
+.wiiu .stage-avatar > .avatar-btn {
+  display: block;
+  transition: transform 0.03s ease-out;
+}
+.wiiu .stage-avatar:hover > .avatar-btn {
+  transform: scale(1.1);
+}
+.wiiu .avatar-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.wiiu .avatar-btn:focus-visible {
+  outline: none;
+}
+.wiiu .avatar-btn:focus-visible {
+  outline: 3px solid #3bc4e2;
+  outline-offset: -6px;
+  border-radius: 18%;
+}
+.wiiu .t-label {
+  font-size: 24px;
+}
+.wiiu .t-open {
+  font-size: 20px;
+}
+.wiiu .bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -12px;
+  border: 12px solid transparent;
+  border-top: 20px solid rgba(255, 255, 255, 0.9);
+  border-bottom-width: 0;
+}
+@supports (width: min(1vw, 1vh)) {
+}
+.wiiu .stage {
+  position: relative;
+  width: calc(var(--u) * 100);
+  height: calc(var(--u) * 56.25);
+  margin: 0 auto;
+}
+.wiiu .stage-avatar {
+  position: absolute;
+  left: calc(var(--u) * 1.96);
+  top: calc(var(--u) * 1.08);
+  width: calc(var(--u) * 10.55);
+  height: calc(var(--u) * 10.55);
+  margin: 0;
+}
+.wiiu .stage-avatar {
+  z-index: 3;
+}
+.wiiu .pager-viewport {
+  position: absolute;
+  left: calc(50% - calc(var(--u) * 50));
+  top: 0;
+  width: calc(var(--u) * 100);
+  height: 100%;
+  overflow: hidden;
+}
+.wiiu .pager-track {
+  position: absolute;
+  left: calc(var(--u) * -37 + calc(var(--u) * 50));
+  top: calc(var(--u) * 5.1);
+  display: flex;
+  flex-wrap: nowrap;
+  -webkit-transform: translateX(calc(var(--u) * var(--page, 0) * -76.5));
+  transform: translateX(calc(var(--u) * var(--page, 0) * -76.5));
+  transition:
+    -webkit-transform 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+.wiiu .stage-grid {
+  flex: 0 0 auto;
+  width: calc(var(--u) * 74);
+  margin-right: calc(var(--u) * 2.5);
+  transition: opacity 0.3s ease-out;
+}
+.wiiu .pager-at-0 > .stage-grid:not(:nth-child(1)) {
+  opacity: 0.5;
+}
+.wiiu .pager-at-1 > .stage-grid:not(:nth-child(2)) {
+  opacity: 0.5;
+}
+.wiiu .pager-at-2 > .stage-grid:not(:nth-child(3)) {
+  opacity: 0.5;
+}
+.wiiu .pager-at-3 > .stage-grid:not(:nth-child(4)) {
+  opacity: 0.5;
+}
+.wiiu .pager-at-4 > .stage-grid:not(:nth-child(5)) {
+  opacity: 0.5;
+}
+.wiiu .pager-at-5 > .stage-grid:not(:nth-child(6)) {
+  opacity: 0.5;
+}
+.wiiu .dock {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 48.3);
+  z-index: 2;
+  display: flex;
+  margin-left: calc(var(--u) * -38.4);
+}
+.wiiu .dock-btn {
+  display: block;
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  margin: 0 calc(var(--u) * 2.4);
+  background: center / contain no-repeat;
+  -webkit-transition: -webkit-transform 0.03s ease-out;
+  transition: transform 0.03s ease-out;
+}
+.wiiu .dock-btn:hover {
+  -webkit-transform: scale(1.1);
+  transform: scale(1.1);
+}
+.wiiu .pager-dots {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 2.5);
+  z-index: 2;
+  display: flex;
+  margin-left: calc(var(--u) * -8);
+}
+.wiiu .pager-dot {
+  position: relative;
+  display: block;
+  width: calc(var(--u) * 2.2);
+  height: calc(var(--u) * 1.85);
+  margin: 0 calc(var(--u) * 0.225);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.wiiu .pager-dot::before,
+.wiiu .pager-dot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: center / contain no-repeat;
+  -webkit-transition:
+    opacity 0.12s ease-out,
+    -webkit-transform 0.12s ease-out;
+  transition:
+    opacity 0.12s ease-out,
+    transform 0.12s ease-out;
+}
+.wiiu .pager-dot::before {
+  background-image: url(/tairu/menu/page-dot.png);
+  -webkit-transform: scale(0.59);
+  transform: scale(0.59);
+}
+.wiiu .pager-dot::after {
+  background-image: url(/tairu/menu/page-dot-on.png);
+  opacity: 0;
+  -webkit-transform: scale(0.59);
+  transform: scale(0.59);
+}
+.wiiu .pager-dot-on::before {
+  opacity: 0;
+  -webkit-transform: scale(1);
+  transform: scale(1);
+}
+.wiiu .pager-dot-on::after {
+  opacity: 1;
+  -webkit-transform: scale(1);
+  transform: scale(1);
+}
+.wiiu .pager-arrow {
+  position: absolute;
+  top: calc(var(--u) * 19.2);
+  z-index: 2;
+  width: calc(var(--u) * 10.7);
+  height: calc(var(--u) * 17.6);
+  padding: 0;
+  border: 0;
+  background: url(/tairu/menu/page-arrow.png) center / contain no-repeat;
+  transition:
+    -webkit-transform 0.03s ease-out,
+    transform 0.03s ease-out;
+}
+.wiiu .pager-next {
+  right: calc(var(--u) * 1.5);
+}
+.wiiu .pager-prev {
+  left: calc(var(--u) * 1.5);
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1);
+}
+.wiiu .pager-next:hover,
+.wiiu .pager-next:focus-visible {
+  -webkit-transform: scale(1.08);
+  transform: scale(1.08);
+}
+.wiiu .pager-next:active {
+  -webkit-transform: scale(0.92);
+  transform: scale(0.92);
+}
+.wiiu .pager-prev:hover,
+.wiiu .pager-prev:focus-visible {
+  -webkit-transform: scaleX(-1.08) scaleY(1.08);
+  transform: scaleX(-1.08) scaleY(1.08);
+}
+.wiiu .pager-prev:active {
+  -webkit-transform: scaleX(-0.92) scaleY(0.92);
+  transform: scaleX(-0.92) scaleY(0.92);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiiu .pager-track {
+    transition: none;
+  }
+}
+.wiiu .bubble {
+  border-radius: calc(var(--u) * 2);
+  padding: calc(var(--u) * 1.45) calc(var(--u) * 2.4);
+  margin-bottom: calc(var(--u) * 1.25);
+  font-size: calc(var(--u) * 2.85);
+}
+.wiiu .bubble::after {
+  margin-left: calc(var(--u) * -0.9);
+  border-width: calc(var(--u) * 0.9);
+  border-top-width: calc(var(--u) * 1.25);
+  border-bottom-width: 0;
+}
+.wiiu .bubble-below {
+  margin-bottom: 0;
+  margin-top: calc(var(--u) * 3.45);
+}
+.wiiu .bubble-below::after {
+  top: auto;
+  bottom: 100%;
+  border-top-width: 0;
+  border-bottom: calc(var(--u) * 2.3) solid rgba(255, 255, 255, 0.9);
+}
+.wiiu .t-label {
+  font-size: calc(var(--u) * 2.2);
+}
+.wiiu .t-open {
+  font-size: calc(var(--u) * 1.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiiu .glass.tile,
+  .wiiu .stage-avatar > .avatar-btn,
+  .wiiu .um-btn,
+  .wiiu .um-close,
+  .wiiu .um-close-bg,
+  .wiiu .um-key-x,
+  .wiiu .sel-frame,
+  .wiiu .open,
+  .wiiu .bubble {
+    transition: none;
+  }
+}
+.wiiu .um-overlay {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.55);
+  font-family: "Nintendo", "Trebuchet MS", Arial, sans-serif;
+}
+.wiiu .um-overlay.is-open {
+  display: block;
+  animation: um-fade 0.2s ease-out;
+}
+.wiiu .um-overlay.is-open .um-panel {
+  animation: um-rise 0.2s ease-out;
+}
+.wiiu .um-overlay.is-open .um-close {
+  animation: um-corner-in 0.3s linear backwards;
+}
+@keyframes um-corner-in {
+  0% {
+    opacity: 0;
+    transform: translate(-40px, 50px);
+    animation-timing-function: cubic-bezier(0.15, 0.7, 0.25, 1);
+  }
+  35% {
+    opacity: 1;
+  }
+  65% {
+    transform: translate(8px, -10px);
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+.wiiu .um-overlay.is-closing {
+  display: block;
+  pointer-events: none;
+  animation: um-fade-out 0.2s ease-in 0.05s forwards;
+}
+.wiiu .um-overlay.is-closing .um-panel {
+  animation: um-fade-out 0.2s ease-in 0.05s forwards;
+}
+.wiiu .um-overlay.is-closing .um-close {
+  transform: scale(1.08);
+  animation: um-corner-out 0.2s cubic-bezier(0.5, 0, 0.9, 0.6) 0.05s forwards;
+}
+.wiiu .um-overlay.is-closing .um-close-bg {
+  filter: brightness(1.95);
+}
+.wiiu .um-overlay.is-closing .um-key-x {
+  filter: brightness(0.78);
+}
+.wiiu .um-overlay.is-closing .um-title,
+.wiiu .um-overlay.is-closing .um-info {
+  animation: um-out-up 0.2s ease-in 0.05s forwards;
+}
+.wiiu .um-overlay.is-closing .um-list {
+  animation: um-out-down 0.2s ease-in 0.05s forwards;
+}
+@keyframes um-corner-out {
+  0% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-40px, 50px) scale(1.08);
+  }
+}
+@keyframes um-fade-out {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes um-out-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes um-out-down {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes um-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes um-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.wiiu .um-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.wiiu .um-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f0f0f0;
+  color: #333333;
+}
+.wiiu .um-title {
+  margin: 0;
+  padding: 12px 20px;
+  background: #959595;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: left;
+}
+.wiiu .um-info {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 14px 0;
+  background: #f6f6f6 url(/tairu/menu/dots.png) 0 0 / 20px 20px repeat;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
+  text-align: left;
+}
+.wiiu .um-row {
+  display: flex;
+}
+.wiiu .um-row .um-col-name {
+  flex: 0 0 22%;
+  padding-left: 4%;
+}
+.wiiu .um-row .um-col-status {
+  flex: 0 0 17%;
+}
+.wiiu .um-row .um-col-wide {
+  flex: 1 1 0;
+}
+.wiiu .um-col {
+  min-width: 0;
+  flex: 0 0 42.4%;
+  box-sizing: border-box;
+  display: block;
+  padding-left: 7.7%;
+}
+.wiiu .um-col-right {
+  flex: 1 1 0;
+  padding-right: 3%;
+  padding-left: 4.8%;
+  border-left: 2px solid #d7d7d7;
+}
+.wiiu .um-label {
+  display: block;
+  color: #707070;
+  font-size: 18px;
+}
+.wiiu .um-value {
+  display: block;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
+  color: #333333;
+  font-size: 20px;
+}
+.wiiu .um-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.wiiu .um-scroll {
+  height: 100%;
+  overflow-y: auto;
+}
+.wiiu .um-scroll:focus-visible {
+  outline: 3px solid #3bc4e2;
+  outline-offset: -3px;
+}
+.wiiu .um-list {
+  margin: 0;
+  padding: 24px 20px;
+  list-style: none;
+}
+.wiiu .um-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #fcfcfc;
+  background: linear-gradient(#fcfcfc, #f4f4f4);
+  box-shadow:
+    0 0 5px rgba(0, 0, 0, 0.26),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 1px 0 #d2d3d2;
+  color: #333333;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: left;
+}
+.wiiu .um-card p {
+  margin: 0 0 8px;
+}
+.wiiu .um-card p:last-child {
+  margin-bottom: 0;
+}
+.wiiu .um-card-title {
+  margin: 0 0 8px;
+  color: #707070;
+  font-size: 18px;
+  font-weight: normal;
+}
+.wiiu .um-bullets {
+  margin: 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+.wiiu .um-bar {
+  display: none;
+}
+.wiiu .um-list > li {
+  margin-bottom: 20px;
+}
+.wiiu .um-btn {
+  display: block;
+  padding: 24px 12px;
+  border-radius: 12px;
+  background: #fcfcfc;
+  background: linear-gradient(#fcfcfc, #f4f4f4);
+  box-shadow:
+    0 0 5px rgba(0, 0, 0, 0.26),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 1px 0 #d2d3d2;
+  color: #333333;
+  font-size: 22px;
+  text-align: center;
+  text-decoration: none;
+}
+.wiiu .um-btn {
+  transition: transform 0.03s ease-out;
+}
+.wiiu .um-btn:hover,
+.wiiu .um-btn:focus-visible {
+  transform: scale(1.1);
+  outline: none;
+}
+.wiiu .um-btn:focus-visible {
+  outline: 3px solid #3bc4e2;
+  outline-offset: 2px;
+}
+.wiiu .um-close {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 96px;
+  height: 63px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.wiiu .um-close {
+  transform-origin: 0 100%;
+  transition: transform 0.03s ease-out;
+}
+.wiiu .um-close:hover,
+.wiiu .um-close:focus-visible {
+  transform: scale(1.08);
+}
+.wiiu .um-close:focus-visible {
+  outline: none;
+}
+.wiiu .um-close-bg,
+.wiiu .um-key-x {
+  transition: filter 0.03s ease-out;
+}
+.wiiu .um-close:hover .um-close-bg,
+.wiiu .um-close:focus-visible .um-close-bg {
+  filter: brightness(1.95);
+}
+.wiiu .um-close:hover .um-key-x,
+.wiiu .um-close:focus-visible .um-key-x {
+  filter: brightness(0.78);
+}
+.wiiu .um-close-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 64px;
+  transform-origin: calc(100% + 64px) 0;
+  transform: scale(1.18);
+  bottom: 0;
+  background: url(/tairu/menu/corner-fill.png) 0 0 / 100% 100% no-repeat;
+}
+.wiiu .um-close-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 64px;
+  background: url(/tairu/menu/corner-disc.png) 0 0 / 100% 100% no-repeat;
+}
+.wiiu .um-key-x {
+  position: absolute;
+  left: 8.7%;
+  top: 20%;
+  width: 46%;
+  height: 70%;
+  background: url(/tairu/menu/key-x.png) 0 0 / contain no-repeat;
+}
+.wiiu .um-key-b {
+  position: absolute;
+  left: 44.2%;
+  top: 42.5%;
+  width: 25%;
+  height: 38%;
+  background: url(/tairu/menu/key-b.png) 0 0 / contain no-repeat;
+}
+.wiiu .um-panel {
+  top: calc(calc(var(--u) * 28.125) - var(--u) * 28.125);
+  bottom: calc(calc(var(--u) * 28.125) - var(--u) * 28.125);
+  left: calc(var(--u) * 10);
+  width: calc(var(--u) * 80);
+}
+.wiiu .um-title {
+  padding: calc(var(--u) * 1.15) calc(var(--u) * 2.6);
+  font-size: calc(var(--u) * 2.55);
+}
+.wiiu .um-info {
+  padding: calc(var(--u) * 1.6) 0;
+  background-size: calc(var(--u) * 5) calc(var(--u) * 5);
+  box-shadow: 0 calc(var(--u) * 0.35) calc(var(--u) * 0.9) rgba(0, 0, 0, 0.24);
+}
+.wiiu .um-label {
+  font-size: calc(var(--u) * 2.1);
+}
+.wiiu .um-value {
+  margin-top: calc(var(--u) * 0.5);
+  font-size: calc(var(--u) * 2.3);
+}
+.wiiu .um-list {
+  margin: 0 auto;
+  padding: calc(var(--u) * 2.4) 0;
+  width: 74.3%;
+}
+.wiiu .um-list > li {
+  margin-bottom: calc(var(--u) * 2.9);
+}
+.wiiu .um-btn {
+  padding: 0 calc(var(--u) * 1.2);
+  border-radius: calc(var(--u) * 1.3);
+  height: calc(var(--u) * 10.4);
+  line-height: calc(var(--u) * 10.4);
+  font-size: calc(var(--u) * 2.65);
+  box-shadow:
+    0 0 calc(var(--u) * 0.55) rgba(0, 0, 0, 0.26),
+    0 calc(var(--u) * 0.2) calc(var(--u) * 0.45) rgba(0, 0, 0, 0.2),
+    0 calc(var(--u) * 0.1) 0 #d2d3d2;
+}
+.wiiu .um-close {
+  bottom: 0;
+  left: 0;
+  width: calc(calc(var(--u) * 10) + var(--u) * 2.7);
+  height: calc(var(--u) * 8.3);
+}
+.wiiu .um-close-bg {
+  right: calc(var(--u) * 8.4);
+  transform-origin: calc(100% + var(--u) * 8.4) 0;
+}
+.wiiu .um-close-bg::after {
+  width: calc(var(--u) * 8.4);
+}
+.wiiu .um-key-x {
+  left: calc(var(--u) * 1.1);
+  width: calc(var(--u) * 5.8);
+}
+.wiiu .um-key-b {
+  left: calc(var(--u) * 5.6);
+  width: calc(var(--u) * 3.2);
+}
+@keyframes um-corner-out {
+  0% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--u) * -4), calc(var(--u) * 5)) scale(1.08);
+  }
+}
+@keyframes um-corner-in {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--u) * -4), calc(var(--u) * 5));
+    animation-timing-function: cubic-bezier(0.15, 0.7, 0.25, 1);
+  }
+  35% {
+    opacity: 1;
+  }
+  65% {
+    transform: translate(calc(var(--u) * 0.8), calc(var(--u) * -1));
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+@keyframes um-out-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * -1.6));
+  }
+}
+@keyframes um-out-down {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * 1.6));
+  }
+}
+@keyframes um-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * 1.6));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiiu .stage-avatar > .avatar-btn {
+    transition: none;
+  }
+  .wiiu .um-overlay.is-open,
+  .wiiu .um-overlay.is-open .um-panel,
+  .wiiu .um-overlay.is-open .um-close,
+  .wiiu .um-overlay.is-closing {
+    display: none;
+  }
+  .wiiu .um-overlay.is-closing .um-panel,
+  .wiiu .um-overlay.is-closing .um-close,
+  .wiiu .um-overlay.is-closing .um-title,
+  .wiiu .um-overlay.is-closing .um-info,
+  .wiiu .um-overlay.is-closing .um-list {
+    animation: none;
+  }
+}
+.wiiu .um-list {
+  margin: 0 auto;
+  padding: calc(var(--u) * 2.4) 0;
+  width: 74.3%;
+}
+.wiiu .um-card {
+  padding: calc(var(--u) * 1.8) calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 1.3);
+  font-size: calc(var(--u) * 2.2);
+  box-shadow:
+    0 0 calc(var(--u) * 0.55) rgba(0, 0, 0, 0.26),
+    0 calc(var(--u) * 0.2) calc(var(--u) * 0.45) rgba(0, 0, 0, 0.2),
+    0 calc(var(--u) * 0.1) 0 #d2d3d2;
+}
+.wiiu .um-card-title {
+  margin-bottom: calc(var(--u) * 0.6);
+  font-size: calc(var(--u) * 2.2);
+}
+.wiiu .um-card p {
+  margin-bottom: calc(var(--u) * 0.8);
+}
+.wiiu .um-bullets {
+  padding-left: calc(var(--u) * 2.4);
+}
+.wiiu .um-js .um-scroll {
+  scrollbar-width: none;
+}
+.wiiu .um-js .um-scroll::-webkit-scrollbar {
+  display: none;
+}
+.wiiu .um-js .um-bar {
+  display: block;
+  position: absolute;
+  top: calc(var(--u) * 2.1);
+  bottom: calc(var(--u) * 7.9);
+  right: calc(var(--u) * 1.7);
+  width: calc(var(--u) * 4.8);
+  visibility: hidden;
+}
+.wiiu .um-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--u) * 0.65);
+  margin-left: calc(var(--u) * -0.325);
+  border-radius: calc(var(--u) * 0.325);
+  background: #969696;
+}
+.wiiu .um-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * 10.3);
+  border-radius: calc(var(--u) * 2.4);
+  background: #f8f8f8;
+  background: linear-gradient(#fdfdfd, #eeeeee);
+  box-shadow:
+    0 0 calc(var(--u) * 0.5) rgba(0, 0, 0, 0.3),
+    0 calc(var(--u) * 0.2) calc(var(--u) * 0.4) rgba(0, 0, 0, 0.2);
+  touch-action: none;
+  transition: background-color 0.03s ease-out;
+}
+.wiiu .um-thumb:hover,
+.wiiu .um-thumb:active {
+  background: #dcdcdc;
+  background: linear-gradient(#e8e8e8, #d4d4d4);
+}
+.wiiu .um-grip {
+  transition: filter 0.03s ease-out;
+}
+.wiiu .um-thumb:hover .um-grip,
+.wiiu .um-thumb:active .um-grip {
+  filter: brightness(0.84);
+}
+.wiiu .um-grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--u) * 4.2);
+  height: calc(var(--u) * 4.2);
+  margin: calc(var(--u) * -2.1) 0 0 calc(var(--u) * -2.1);
+  background: url(/tairu/menu/scroll-grip.png) 0 0 / 100% 100% no-repeat;
+}
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes um-progress {
+  to {
+    --p: 1;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .wiiu .um-body {
+    timeline-scope: --um-scroll;
+  }
+  .wiiu .um-scroll {
+    scroll-timeline: --um-scroll block;
+    scrollbar-width: none;
+  }
+  .wiiu .um-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .wiiu .um-bar {
+    display: block;
+    position: absolute;
+    top: calc(var(--u) * 2.1);
+    bottom: calc(var(--u) * 7.9);
+    right: calc(var(--u) * 1.7);
+    width: calc(var(--u) * 4.8);
+  }
+  .wiiu .um-thumb {
+    top: calc(var(--p) * (100% - var(--u) * 10.3));
+    animation: um-progress linear both;
+    animation-timeline: --um-scroll;
+  }
+}
+.wiiu * {
+  cursor:
+    url(/tairu/cursor.png) 36 5,
+    auto;
+}
+.wiiu.has-pointer,
+.wiiu.has-pointer * {
+  cursor: none;
+}
+.wiiu .pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  width: 96px;
+  height: 96px;
+  background: url(/tairu/cursor.png) 0 0 / 96px 96px no-repeat;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+.wiiu .pointer-hold {
+  background-image: url(/tairu/cursor-hold.png);
+}
+.wiiu .folder-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: url(/tairu/menu/bg-folder.png) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.wiiu .folder-view .tile-bg {
+  background-image: url(/tairu/tile-folder.png);
+}
+.wiiu .folder-name {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 16px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: linear-gradient(#e2e6e6, #f3f5f5);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.65),
+    0 0 6px rgba(40, 55, 55, 0.45);
+  color: #575757;
+  font-size: 22px;
+  font-weight: normal;
+}
+.wiiu .folder-arrow {
+  position: absolute;
+  left: 20%;
+  top: 22%;
+  width: 36%;
+  height: 56%;
+  background: url(/tairu/menu/back-arrow.png) 0 0 / contain no-repeat;
+}
+.wiiu .folder-name {
+  position: absolute;
+  left: calc(var(--u) * 24.9);
+  top: calc(var(--u) * 49.8);
+  width: calc(var(--u) * 50.3);
+  margin: 0;
+  padding: 0;
+  border-radius: calc(var(--u) * 2.1);
+  box-shadow:
+    inset 0 calc(var(--u) * 0.2) calc(var(--u) * 0.45) rgba(0, 0, 0, 0.28),
+    0 0 0 calc(var(--u) * 0.1) rgba(255, 255, 255, 0.65),
+    0 0 calc(var(--u) * 0.7) rgba(40, 55, 55, 0.45);
+  font-size: calc(var(--u) * 2.7);
+  line-height: calc(var(--u) * 4.2);
+}
+.wiiu .folder-back {
+  width: calc(var(--u) * 11.6);
+  height: calc(var(--u) * 8.4);
+}
+.wiiu .folder-arrow {
+  left: calc(var(--u) * 2.6);
+  top: calc(var(--u) * 2.6);
+  width: calc(var(--u) * 4.2);
+  height: calc(var(--u) * 4.4);
+}
+.wiiu .folder-back .um-close-bg {
+  right: 0;
+  transform: none;
+  background: url(/tairu/menu/folder-corner.png) 0 0 / 100% 100% no-repeat;
+}
+.wiiu .folder-back .um-close-bg::after {
+  display: none;
+}
+.wiiu .label-long {
+  font-size: 19px;
+}
+.wiiu .label-long.t-label {
+  font-size: calc(var(--u) * 1.45);
+}
+@keyframes tr-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes tr-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tr-fade-down-out {
+  to {
+    opacity: 0;
+    -webkit-transform: translateY(calc(var(--u) * 3));
+    transform: translateY(calc(var(--u) * 3));
+  }
+}
+@keyframes tr-rise-in {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(calc(var(--u) * 3));
+    transform: translateY(calc(var(--u) * 3));
+  }
+}
+@keyframes tr-up-out {
+  to {
+    -webkit-transform: translateY(
+      calc(var(--u) * 16 - calc(var(--u) * 28.125))
+    );
+    transform: translateY(calc(var(--u) * 16 - calc(var(--u) * 28.125)));
+  }
+}
+@keyframes tr-up-in {
+  from {
+    -webkit-transform: translateY(
+      calc(var(--u) * 16 - calc(var(--u) * 28.125))
+    );
+    transform: translateY(calc(var(--u) * 16 - calc(var(--u) * 28.125)));
+  }
+}
+@keyframes tr-down-out {
+  to {
+    -webkit-transform: translateY(
+      calc(calc(var(--u) * 28.125) - var(--u) * 19)
+    );
+    transform: translateY(calc(calc(var(--u) * 28.125) - var(--u) * 19));
+  }
+}
+@keyframes tr-down-in {
+  from {
+    -webkit-transform: translateY(
+      calc(calc(var(--u) * 28.125) - var(--u) * 19)
+    );
+    transform: translateY(calc(calc(var(--u) * 28.125) - var(--u) * 19));
+  }
+}
+@keyframes tr-right-out {
+  to {
+    -webkit-transform: translateX(calc(calc(var(--u) * 50) - var(--u) * 36));
+    transform: translateX(calc(calc(var(--u) * 50) - var(--u) * 36));
+  }
+}
+@keyframes tr-right-in {
+  from {
+    -webkit-transform: translateX(calc(calc(var(--u) * 50) - var(--u) * 36));
+    transform: translateX(calc(calc(var(--u) * 50) - var(--u) * 36));
+  }
+}
+.wiiu .home-view .stage-grid {
+  animation: tr-fade-in 0.15s ease-out backwards;
+}
+.wiiu .folder-view .stage-grid,
+.wiiu .folder-name {
+  animation: tr-rise-in 0.15s ease-out backwards;
+}
+.wiiu .home-view .stage-avatar {
+  animation: tr-up-in 0.15s ease-out backwards;
+}
+.wiiu .home-view .dock {
+  animation: tr-down-in 0.15s ease-out backwards;
+}
+.wiiu .pager-next {
+  animation: tr-right-in 0.15s ease-out backwards;
+}
+.wiiu.leave-home .home-view .stage-grid,
+.wiiu.leave-home .home-view .pager-dots,
+.wiiu.leave-folder .folder-view .pager-dots {
+  animation: tr-fade-out 0.125s ease-in forwards;
+}
+.wiiu.leave-folder .folder-view .stage-grid,
+.wiiu.leave-folder .folder-view .folder-name {
+  animation: tr-fade-down-out 0.125s ease-in forwards;
+}
+.wiiu.leave-home .home-view .stage-avatar {
+  animation: tr-up-out 0.14s ease-in forwards;
+}
+.wiiu.leave-home .home-view .dock {
+  animation: tr-down-out 0.14s ease-in forwards;
+}
+.wiiu.leave-home .home-view .pager-next,
+.wiiu.leave-folder .folder-view .pager-next {
+  animation: tr-right-out 0.14s ease-in forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiiu .home-view .stage-grid,
+  .wiiu .folder-view .stage-grid,
+  .wiiu .folder-name,
+  .wiiu .home-view .stage-avatar,
+  .wiiu .home-view .dock,
+  .wiiu .pager-next {
+    animation: none;
+  }
+}
+.wiiu .folder-back {
+  animation: um-corner-in 0.3s linear backwards;
+}
+.wiiu .folder-arrow {
+  transition: filter 0.03s ease-out;
+}
+.wiiu .folder-back:hover .folder-arrow,
+.wiiu .folder-back:focus-visible .folder-arrow {
+  filter: brightness(0.78);
+}
+.wiiu.leave-folder .folder-view .folder-back {
+  transform: scale(1.08);
+  animation: um-corner-out 0.2s cubic-bezier(0.5, 0, 0.9, 0.6) 0.05s forwards;
+  pointer-events: none;
+}
+.wiiu.leave-folder .folder-view .folder-back .um-close-bg {
+  filter: brightness(1.95);
+}
+.wiiu.leave-folder .folder-view .folder-back .folder-arrow {
+  filter: brightness(0.78);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiiu .folder-back,
+  .wiiu.leave-folder .folder-view .folder-back {
+    animation: none;
+  }
+}
+.wiiu .tile {
+  -webkit-transition: -webkit-transform 0.03s ease-out;
+  transition: transform 0.03s ease-out;
+}
+.wiiu :is(a, button).glass.tile:active,
+.wiiu .tile:active {
+  -webkit-transform: scale(0.94);
+  transform: scale(0.94);
+}
+@keyframes tr-tile-open {
+  to {
+    opacity: 0;
+    -webkit-transform: scale(1.4);
+    transform: scale(1.4);
+  }
+}
+.wiiu.leave-home .home-view .tile.opening {
+  animation: tr-tile-open 0.14s ease-in forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiiu.leave-home .home-view .tile.opening {
+    animation: none;
+  }
+}
+.wiiu .pd-overlay.is-open {
+  display: -webkit-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wiiu .pd-panel {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 92%;
+  max-width: 560px;
+  max-height: 90%;
+  color: #333333;
+  text-align: left;
+}
+.wiiu .pd-panel::before,
+.wiiu .pd-panel::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.wiiu .pd-panel::before {
+  top: -4px;
+  right: -0.62%;
+  bottom: -4px;
+  left: -0.62%;
+  z-index: -1;
+  background:
+    url(/tairu/menu/dlg-win-top.png) 0 0 / 100% 100px no-repeat,
+    url(/tairu/menu/dlg-win-bot.png) 0 100% / 100% 100px no-repeat,
+    url(/tairu/menu/dlg-win-mid.png) 0 100px / 100% calc(100% - 200px) no-repeat;
+}
+.wiiu .pd-panel::after {
+  top: -32px;
+  right: -32px;
+  bottom: -32px;
+  left: -32px;
+  z-index: -2;
+  border: solid transparent;
+  border-width: 80px;
+  opacity: 0.5;
+  -webkit-border-image: url(/tairu/menu/dlg-shadow.png) 128 fill / 80px stretch;
+  border-image: url(/tairu/menu/dlg-shadow.png) 128 fill / 80px stretch;
+}
+.wiiu .pd-title {
+  box-sizing: border-box;
+  margin: -4px -0.62% 0;
+  height: 52px;
+  line-height: 52px;
+  background: url(/tairu/menu/dlg-title-full.png) 0 0 / 100% 100% no-repeat;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: normal;
+  text-align: center;
+}
+.wiiu .pd-body {
+  display: flex;
+  align-items: center;
+  padding: 24px 28px 8px;
+}
+.wiiu .pd-pic {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 120px;
+  margin-right: 24px;
+  border-radius: 10px;
+  background-color: #f6f6f6;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-size:
+    84% 84%,
+    100% 100%;
+  box-shadow:
+    0 0 5px rgba(0, 0, 0, 0.26),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.wiiu .pd-text {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 22px;
+  line-height: 1.35;
+}
+.wiiu .pd-text p {
+  margin: 0 0 8px;
+}
+.wiiu .pd-details {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.wiiu .pd-actions {
+  padding: 16px 28px 24px;
+}
+.wiiu .pd-btn,
+.wiiu .pd-back {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  display: block;
+  margin: 0 auto 14px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+  text-decoration: none;
+}
+.wiiu .pd-btn::before,
+.wiiu .pd-back::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  z-index: -1;
+  pointer-events: none;
+  border: solid transparent;
+}
+.wiiu .pd-btn {
+  height: 56px;
+  line-height: 56px;
+  color: #333333;
+  font-size: 22px;
+}
+.wiiu .pd-btn::before {
+  top: -9px;
+  right: -9px;
+  bottom: -9px;
+  left: -9px;
+  border-width: 38px;
+  -webkit-border-image: url(/tairu/menu/dlg-btn.png) 96 fill / 38px stretch;
+  border-image: url(/tairu/menu/dlg-btn.png) 96 fill / 38px stretch;
+}
+.wiiu .pd-back {
+  height: 50px;
+  line-height: 50px;
+  margin-bottom: 0;
+  color: #ffffff;
+  font-size: 24px;
+  transition: transform 0.03s ease-out;
+}
+.wiiu .pd-back::before {
+  top: -3px;
+  right: -3px;
+  bottom: -3px;
+  left: -3px;
+  border-width: 25px;
+  -webkit-border-image: url(/tairu/menu/dlg-btn-dark.png) 44 fill / 25px stretch;
+  border-image: url(/tairu/menu/dlg-btn-dark.png) 44 fill / 25px stretch;
+}
+.wiiu .pd-back:hover,
+.wiiu .pd-back:focus-visible {
+  transform: scale(1.04);
+  outline: none;
+}
+.wiiu .pd-back:focus-visible {
+  outline: 3px solid #3bc4e2;
+  outline-offset: 2px;
+}
+.wiiu .pd-overlay.is-closing {
+  display: -webkit-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: um-fade-out 0.2s ease-in 0.05s forwards;
+}
+.wiiu .pd-overlay.is-closing .pd-panel {
+  animation: um-fade-out 0.2s ease-in 0.05s forwards;
+}
+.wiiu .pd-overlay.is-open .pd-panel {
+  animation: um-rise 0.2s ease-out;
+}
+.wiiu .pd-panel {
+  width: calc(var(--u) * 74);
+  max-width: none;
+}
+.wiiu .pd-panel::before {
+  top: calc(var(--u) * -0.47);
+  bottom: calc(var(--u) * -0.47);
+  background:
+    url(/tairu/menu/dlg-win-top.png) 0 0 / 100% calc(var(--u) * 12.5) no-repeat,
+    url(/tairu/menu/dlg-win-bot.png) 0 100% / 100% calc(var(--u) * 12.5)
+      no-repeat,
+    url(/tairu/menu/dlg-win-mid.png) 0 calc(var(--u) * 12.5) / 100%
+      calc(100% - var(--u) * 25) no-repeat;
+}
+.wiiu .pd-panel::after {
+  top: calc(var(--u) * -4);
+  right: calc(var(--u) * -4);
+  bottom: calc(var(--u) * -4);
+  left: calc(var(--u) * -4);
+  border-width: calc(var(--u) * 8);
+  -webkit-border-image: url(/tairu/menu/dlg-shadow.png) 128 fill /
+    calc(var(--u) * 8) stretch;
+  border-image: url(/tairu/menu/dlg-shadow.png) 128 fill / calc(var(--u) * 8)
+    stretch;
+}
+.wiiu .pd-title {
+  margin-top: calc(var(--u) * -0.47);
+  height: calc(var(--u) * 6.5);
+  line-height: calc(var(--u) * 6.5);
+  font-size: calc(var(--u) * 3);
+}
+.wiiu .pd-body {
+  padding: calc(var(--u) * 3) calc(var(--u) * 3.4) calc(var(--u) * 1);
+}
+.wiiu .pd-pic {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  margin-right: calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 1.2);
+}
+.wiiu .pd-text {
+  font-size: calc(var(--u) * 2.5);
+}
+.wiiu .pd-text p {
+  margin-bottom: calc(var(--u) * 1);
+}
+.wiiu .pd-actions {
+  padding: calc(var(--u) * 2) calc(var(--u) * 3.4) calc(var(--u) * 3);
+}
+.wiiu .pd-btn {
+  margin-bottom: calc(var(--u) * 2);
+  height: calc(var(--u) * 7.4);
+  line-height: calc(var(--u) * 7.4);
+  font-size: calc(var(--u) * 2.9);
+}
+.wiiu .pd-btn::before {
+  top: calc(var(--u) * -1.2);
+  right: calc(var(--u) * -1.2);
+  bottom: calc(var(--u) * -1.2);
+  left: calc(var(--u) * -1.2);
+  border-width: calc(var(--u) * 4.9);
+  -webkit-border-image: url(/tairu/menu/dlg-btn.png) 96 fill /
+    calc(var(--u) * 4.9) stretch;
+  border-image: url(/tairu/menu/dlg-btn.png) 96 fill / calc(var(--u) * 4.9)
+    stretch;
+}
+.wiiu .pd-back {
+  height: calc(var(--u) * 6.4);
+  line-height: calc(var(--u) * 6.4);
+  font-size: calc(var(--u) * 2.9);
+}
+.wiiu .pd-back::before {
+  top: calc(var(--u) * -0.4);
+  right: calc(var(--u) * -0.4);
+  bottom: calc(var(--u) * -0.4);
+  left: calc(var(--u) * -0.4);
+  border-width: calc(var(--u) * 3.2);
+  -webkit-border-image: url(/tairu/menu/dlg-btn-dark.png) 44 fill /
+    calc(var(--u) * 3.2) stretch;
+  border-image: url(/tairu/menu/dlg-btn-dark.png) 44 fill / calc(var(--u) * 3.2)
+    stretch;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiiu .pd-overlay.is-open .pd-panel,
+  .wiiu .pd-overlay.is-closing,
+  .wiiu .pd-overlay.is-closing .pd-panel {
+    animation: none;
+  }
+}
+.wiiu .wiiu-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.wiiu button.glass {
+  padding: 0;
+}
+.wiiu button.pd-back {
+  width: 100%;
+}
+.wiiu .rings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 22px;
+  padding: 22px 50px 0;
+}
+.wiiu .ring-card {
+  display: flex;
+  flex-direction: column;
+  width: 370px;
+  height: 288px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(#fdfdfd, #eef2f2);
+  box-shadow:
+    0 0 6px rgba(0, 0, 0, 0.26),
+    0 3px 6px rgba(0, 0, 0, 0.2);
+}
+.wiiu .ring-card h2 {
+  padding: 6px 12px;
+  background: #959595;
+  color: #fff;
+  font-size: 22px;
+}
+.wiiu .ring-card iframe {
+  flex: none;
+  width: 133.334%;
+  height: 328px;
+  border: 0;
+  transform: scale(0.75);
+  transform-origin: 0 0;
+}
+.wiiu .rings-view .folder-name {
+  animation: tr-rise-in 0.15s ease-out backwards;
+}
+.wiiu .rings {
+  animation: tr-rise-in 0.15s ease-out backwards;
+}
+.wiiu .um-row .um-col-name {
+  flex: 1 1 auto;
+}
+.wiiu .um-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 28px;
+  row-gap: 6px;
+}
+.wiiu .um-facts dt {
+  color: #1b8fb3;
+}
+.wiiu .um-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.wiiu [hidden] {
+  display: none !important;
+}
+.wiiu .view {
+  position: absolute;
+  inset: 0;
+}
+.wiiu .slot {
+  position: relative;
+  display: inline-block;
+  width: 20%;
+  padding-bottom: 20%;
+  vertical-align: top;
+}
+.wiiu .tile {
+  position: absolute;
+  top: 1.368%;
+  right: 2.059%;
+  bottom: 4.132%;
+  left: 2.447%;
+  display: block;
+  transform-origin: 49.8% 51.46%;
+}
+.wiiu .tile > .tile-bg {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.wiiu .tile-face {
+  position: absolute;
+  display: block;
+  top: 11.251%;
+  left: 10.004%;
+  width: 79.586%;
+  height: 80.423%;
+}
+.wiiu .tile-face > .sel-frame {
+  position: absolute;
+  display: block;
+}
+.wiiu .icon-art {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  top: 9.3%;
+  right: 8.9%;
+  bottom: 9.9%;
+  left: 9.4%;
+  border-radius: 8%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.wiiu .icon-art.contain {
+  background-size:
+    84% 84%,
+    100% 100%;
+}
+.wiiu .icon-plain {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  inset: 11%;
+  background: center / contain no-repeat;
+}
+.wiiu .sel-frame {
+  z-index: 2;
+}
+.wiiu .label {
+  position: absolute;
+  z-index: 3;
+  left: 11%;
+  right: 11%;
+  top: 34%;
+  height: 32%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+}
+.wiiu .open {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 75%;
+  height: 23%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.wiiu .bubble {
+  position: absolute;
+  z-index: 10;
+  top: 88%;
+  left: 50%;
+  transform: translateX(-50%);
+  visibility: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  color: #555;
+  pointer-events: none;
+}
+.wiiu .slot:hover > .bubble,
+.wiiu .slot:has(:focus-visible) > .bubble {
+  visibility: visible;
+  opacity: 1;
+}
+.wiiu .avatar-face,
+.wiiu .avatar-face > span {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wiiu .avatar-face > span {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat;
+}
+.wiiu .avatar-face > img {
+  position: absolute;
+  left: 15.3%;
+  top: 16.7%;
+  width: 68.5%;
+  height: 69.1%;
+  border-radius: 10%;
+  object-fit: cover;
+}
+.wiiu .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wiiu :is(a, button, .tile, .um-thumb) {
+  cursor: none;
+}
+.wiiu .pointer {
+  z-index: 100;
+}
+.wiiu .launch {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  cursor: none;
+}
+.wiiu .launch-wash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+.wiiu .launch-card {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
+}
+.wiiu .launch-icon,
+.wiiu .launch-splash {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+}
+.wiiu .launch-tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 256px;
+  height: 128px;
+  overflow: hidden;
+  border-bottom-right-radius: 32px;
+  background: url(/tairu/launch/logo-tab.webp) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+}
+.wiiu .launch-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 256px;
+  height: 128px;
+  mix-blend-mode: multiply;
+}
+.wiiu .launch-pv {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  opacity: 0;
+}
+.wiiu .launch-menu {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  opacity: 0;
+}
+.wiiu .launch-menu img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.wiiu .launch-menu-tab {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.wiiu .launch-menu-tab img {
+  position: absolute;
+}
+.wiiu .launch-menu-disabled {
+  opacity: 0.7;
+}
+.wiiu .launch-menu-plate {
+  mix-blend-mode: multiply;
+}
+.wiiu .launch-menu-glow {
+  opacity: 0.4;
+  mix-blend-mode: screen;
+}
+.wiiu .launch-menu-tab[aria-pressed="false"]:hover {
+  filter: brightness(1.25);
+}
+.wiiu .launch-menu-start {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    filter 0.12s;
+}
+.wiiu .launch-menu-start .launch-menu-lit {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.wiiu .launch-menu-start:hover .launch-menu-lit,
+.wiiu .launch-menu-start:focus .launch-menu-lit {
+  opacity: 1;
+}
+.wiiu .launch-menu-start:hover,
+.wiiu .launch-menu-start:focus {
+  filter: brightness(1.1);
+  outline: none;
+}
+.wiiu .launch-menu-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 68px;
+  background: rgba(8, 10, 18, 0.62);
+}
+.wiiu .launch-menu-title,
+.wiiu .launch-menu-prompt,
+.wiiu .launch-menu-figure,
+.wiiu .launch-menu-song {
+  position: absolute;
+  white-space: nowrap;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+}
+.wiiu .launch-menu-title {
+  top: 12px;
+  font-size: 30px;
+  font-style: italic;
+  color: #2d4358;
+}
+.wiiu .launch-menu-prompt {
+  top: 16px;
+  font-size: 28px;
+  font-weight: 500;
+  color: #fff;
+}
+.wiiu .launch-menu-song {
+  font-size: 34px;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 2px 3px rgba(0, 40, 60, 0.7);
+}
+.wiiu .launch-menu-bpm {
+  font-size: 22px;
+}
+.wiiu .launch-menu-figure {
+  font-size: 26px;
+  font-style: italic;
+  color: #1f2f3d;
+  text-align: right;
+}
+.wiiu .launch-menu-row {
+  position: absolute;
+  cursor: pointer;
+}
+.wiiu .launch-menu-row img {
+  position: absolute;
+}
+.wiiu .launch-menu-hint {
+  white-space: pre;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1280px;
+  height: 40px;
+  line-height: 40px;
+  background: rgba(8, 10, 18, 0.62);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 20px;
+  text-align: center;
+}
+.wiiu .launch-menu-tab:focus-visible {
+  outline: 3px solid #3ec6ab;
+  outline-offset: 2px;
+}
+.wiiu .launch-home {
+  z-index: 50;
+  overflow: hidden;
+  background: none;
+  font-family: "Nintendo", "Trebuchet MS", Arial, sans-serif;
+}
+.wiiu .launch-home.is-open,
+.wiiu .launch-home.is-closing {
+  display: block;
+}
+.wiiu .launch-home img {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+}
+.wiiu .home-up > img {
+  left: 0;
+  top: 0;
+}
+.wiiu .home-up,
+.wiiu .home-down {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  pointer-events: none;
+}
+.wiiu .home-up > *,
+.wiiu .home-down > * {
+  pointer-events: auto;
+}
+.wiiu .launch-home.is-open .home-up {
+  animation: home-down-in 0.133s ease-out backwards;
+}
+.wiiu .launch-home.is-open .home-down {
+  animation: home-up-in 0.133s ease-out backwards;
+}
+.wiiu .launch-home.is-open {
+  animation: um-fade 0.133s ease-out;
+}
+.wiiu .launch-home.is-closing {
+  animation: um-fade-out 0.3s ease-in forwards;
+}
+.wiiu .launch-home.is-closing .home-up {
+  animation: home-up-out 0.3s ease-in forwards;
+}
+.wiiu .launch-home.is-closing .home-down {
+  animation: home-down-out 0.3s ease-in forwards;
+}
+@keyframes home-down-in {
+  from {
+    transform: translateY(-200px);
+  }
+}
+@keyframes home-up-in {
+  from {
+    transform: translateY(150px);
+  }
+}
+@keyframes home-up-out {
+  to {
+    transform: translateY(-200px);
+  }
+}
+@keyframes home-down-out {
+  to {
+    transform: translateY(150px);
+  }
+}
+.wiiu .home-backdrop {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.667);
+}
+.wiiu .home-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/tairu/home/backdrop-dots.png) 0 0 / 45px 45px;
+  opacity: 0.08;
+}
+.wiiu .home-account {
+  position: absolute;
+}
+.wiiu .home-text {
+  position: absolute;
+  color: #ffffff;
+  white-space: nowrap;
+  text-align: left;
+}
+.wiiu .home-date,
+.wiiu .home-time {
+  font-size: 34px;
+  line-height: 64px;
+  color: #f4f4f4;
+}
+.wiiu .home-hour {
+  text-align: right;
+}
+.wiiu .home-colon {
+  text-align: center;
+}
+.wiiu .home-date-week {
+  font-size: 23px;
+}
+.wiiu .home-meridiem {
+  font-size: 20px;
+  line-height: 40px;
+  color: #f4f4f4;
+}
+.wiiu .home-settings {
+  color: #3c3c3c;
+  font-size: 30px;
+  line-height: 38px;
+  text-align: center;
+  white-space: pre-line;
+}
+.wiiu .home-guide {
+  font-size: 32px;
+  line-height: 42px;
+  text-align: center;
+}
+.wiiu .home-title {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.wiiu .home-title .home-text {
+  position: static;
+}
+.wiiu .home-app-title {
+  font-size: 40px;
+  line-height: 56px;
+}
+.wiiu .home-app-icon {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  background: url(/tairu/games/pdf2nd-icon.webp) center / cover;
+  -webkit-mask: url(/tairu/home/app-icon-mask.png) center / 100% 100% no-repeat;
+  mask: url(/tairu/home/app-icon-mask.png) center / 100% 100% no-repeat;
+}
+.wiiu .home-icon {
+  position: absolute;
+  transition: transform 0.067s ease-in;
+}
+.wiiu .home-icon img {
+  left: 38px;
+  top: 61px;
+  width: 119px;
+  height: 119px;
+}
+.wiiu .home-icon:hover {
+  transform: scale(1.2);
+  transition-duration: 0.033s;
+}
+.wiiu .home-icon-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 190px;
+  font-size: 22px;
+  line-height: 27px;
+  text-align: center;
+  white-space: pre-line;
+  color: #5a5a5a;
+}
+.wiiu .home-button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.067s ease-in;
+}
+.wiiu .home-button img {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.wiiu .home-button:hover,
+.wiiu .home-button:focus,
+.wiiu .home-button.is-selected {
+  transform: scale(1.1);
+  transition-duration: 0.033s;
+  outline: none;
+}
+.wiiu .home-button-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  line-height: 52px;
+  text-align: center;
+  color: #3c3c3c;
+}
+.wiiu .home-button-left .home-button-label {
+  color: #ffffff;
+}
+.wiiu .home-button-right .home-button-label {
+  padding-left: 80px;
+  box-sizing: border-box;
+}
+.wiiu .home-button-icon {
+  position: absolute;
+  background: url(/tairu/home/icon-manual.webp) center / contain no-repeat;
+}
+.wiiu .launch-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  margin: 0;
+  font-size: 30px;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}

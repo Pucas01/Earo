@@ -1,0 +1,3 @@
+#manga-popup {
+  width: min(260px, calc(100vw - 24px));
+}

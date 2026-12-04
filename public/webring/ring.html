@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webring widget</title>
+    <base target="_blank" />
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body { display: flex; align-items: center; justify-content: center; overflow: auto; background: transparent; color: #333; font: 15px "Trebuchet MS", Arial, sans-serif; text-align: center; }
+      #ring { margin: auto; max-width: 100%; }
+      a { color: #1b6f9e; }
+      img { max-width: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="ring"></div>
+    <script>
+      const rings = {
+        persona: { scripts: ['https://flonkie.github.io/personaring/persona5.setup.js'] },
+        sekai: { scripts: ['https://dazaisfunpalace.nekoweb.org/pjsk.js'], widget: 'n25' },
+        vocaring: {
+          container: 'vocaring',
+          style: 'https://electric-tenshi.nekoweb.org/vocaring/vocaring.css',
+          scripts: ['https://electric-tenshi.nekoweb.org/vocaring/vocaring-variables.js', 'https://electric-tenshi.nekoweb.org/vocaring/vocaring-widget.js'],
+        },
+        gamer: {
+          container: 'gamer-ring',
+          scripts: ['https://gamerring.howsoonisnow.org/js/variables.js', 'https://gamerring.howsoonisnow.org/js/widget-minimal.js'],
+        },
+        rhythm: {
+          html: '<img src="https://julieyess.neocities.org/rhythmwebring/webSDVX.png" height="60" alt="Rhythm Game Webring"><br>'
+            + '<a href="https://julieyess.neocities.org/rhythmwebring/rhythmgamewebring?Pucas01-previous">← Previous</a> · '
+            + '<a href="https://julieyess.neocities.org/rhythmwebring/rhythmgamewebring?Pucas01-random">Random</a> · '
+            + '<a href="https://julieyess.neocities.org/rhythmwebring/rhythmgamewebring">Home</a> · '
+            + '<a href="https://julieyess.neocities.org/rhythmwebring/rhythmgamewebring?Pucas01-next">Next →</a>',
+        },
+      };
+      const ring = rings[new URLSearchParams(location.search).get('ring')];
+      const host = document.getElementById('ring');
+      function add(index) {
+        if (index >= ring.scripts.length) return;
+        const script = document.createElement('script');
+        script.src = ring.scripts[index];
+        if (ring.widget) script.dataset.widget = ring.widget;
+        script.onload = () => add(index + 1);
+        script.onerror = () => (host.textContent = "This webring didn't load.");
+        (ring.container ? document.body : host).append(script);
+      }
+      if (ring) {
+        if (ring.style) {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = ring.style;
+          document.head.append(link);
+        }
+        if (ring.container) {
+          const box = document.createElement('div');
+          box.id = ring.container;
+          host.append(box);
+        }
+        if (ring.html) host.innerHTML = ring.html;
+        else add(0);
+      }
+    </script>
+  </body>
+</html>

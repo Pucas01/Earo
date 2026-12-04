@@ -1,0 +1,81 @@
+Asset sources
+
+Ado (abo) by dontaco09, CC BY 4.0
+https://sketchfab.com/3d-models/ado-abo-a3ae1e33a59842cdbd51d8d921e1f717
+
+Wii U model by Unconid
+https://sketchfab.com/3d-models/wii-u-07bf11be88434b96a5ff5493eb71ab23
+
+Nintendo NES original by A.stark, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/nintendo-nes-original-6de5054340184509af6f301c7f3fac57
+
+SONY PlayStation One by Vladimir_Sofyanov, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/sony-playstation-one-4afd87cc153346f8a8400a1e8517a6c9
+
+PlayStation 2 by Smoggybeard, CC BY-NC-SA 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/playstation-2-8c992e9f5c86496ca7bd7dfe109d3cc2
+
+Super nintendo by quick_loop, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/super-nintendo-d42c35b117974ade8842f0964f5fd59e
+
+Nintendo Gamecube by AquaEquinox, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/nintendo-gamecube-eb058040ec0a43218f0afad3aacb6ec2
+
+Wii Console and Controller by teaalemon, Sketchfab Standard license (compressed and resized)
+https://sketchfab.com/3d-models/wii-console-and-controller-d984a11213514d4fb9bb5bc8b1bff03a
+
+Nitendo Ds (XL) by Swapyzz, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/nitendo-ds-xl-6939754a1cc246fb8778f17a3e9401fa
+
+New_Nintendo_2DSXL by James T. McLaury, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/new-nintendo-2dsxl-3e4b2a4571114cbdacf22c647018edcf
+
+PS Vita by mxiv, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/ps-vita-d0241d08cee04a169148c275cecc1a5b
+
+PS3 FAT by Pewter03, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/ps3-fat-e6d74e84e4b34f3986052d48cb9e53c2
+
+PS4 Recreation (No Logos) by hamraj15, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/ps4-recreation-no-logos-fadc25f03e634b04bf490af6f1dcec40
+
+XBox 360 (Black) by robbryantjr (Rob Bryant, Jr), CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/xbox-360-black-3d-model-by-rob-bryant-jr-f65ac4721fd34dd8a8b63adfa712f5b8
+
+Nintendo Switch by HarrisonHag1, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/nintendo-switch-c73fadccfdc547f9958fd8a1cdbe4811
+
+Nintendo Switch 2 Realistic 3D Model by NAIT Studio, CC BY 4.0 (compressed and resized)
+https://sketchfab.com/3d-models/nintendo-switch-2-realistic-3d-model-03e83c4832fc4cdcacb7724937509908
+
+
+Walk, sit and stand animation from the Carnegie Mellon University Motion Capture Database (mocap.cs.cmu.edu),
+BVH conversion by Bruce Hahne (cgspeed), mirrored at github.com/una-dinosauria/cmu-mocap.
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+
+Thinking, talking and listening animations (f_gestic_*) from the Microsoft Rocketbox avatar library, converted
+with tools/think/build_think.py and tools/talk/build_talk.py
+https://github.com/microsoft/Microsoft-Rocketbox
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

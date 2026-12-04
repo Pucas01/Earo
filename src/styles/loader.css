@@ -1,0 +1,248 @@
+.loading .shelf-spot,
+.loading .edge-tab {
+  visibility: hidden;
+}
+
+#status {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+      120% 70% at 50% 108%,
+      #b7ef6a 0 18%,
+      rgb(120 214 140 / 0.75) 32%,
+      transparent 58%
+    ),
+    radial-gradient(
+      70% 55% at 22% 12%,
+      rgb(255 255 255 / 0.85),
+      transparent 70%
+    ),
+    linear-gradient(#0d66cf, #55b4f2 46%, #d4f3ff 72%, #45bfd8);
+  color: #042a44;
+  text-align: center;
+}
+
+#status[hidden],
+#retry[hidden] {
+  display: none;
+}
+
+#status.leaving {
+  pointer-events: none;
+  animation: boot-leave 750ms cubic-bezier(0.6, 0, 0.25, 1) forwards;
+}
+
+.boot-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.boot-bubbles span {
+  position: absolute;
+  bottom: -25vmin;
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  border-radius: 50%;
+  background: radial-gradient(
+      circle at 32% 28%,
+      #fff 0 5%,
+      rgb(255 255 255 / 0.35) 12%,
+      transparent 26%
+    ),
+    radial-gradient(
+      circle,
+      transparent 52%,
+      rgb(190 244 255 / 0.4) 70%,
+      rgb(255 255 255 / 0.55)
+    );
+  animation: boot-rise var(--time) linear var(--delay) infinite;
+}
+
+.boot-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 30px 28px 26px;
+  border: 1px solid #0b6f9e;
+  border-radius: 22px;
+  background: linear-gradient(#ffffff, #effbff 46%, #d4f1fd 52%, #f4fdff);
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 26px 60px rgb(3 44 68 / 0.38);
+}
+
+.boot-orb {
+  position: relative;
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+      ellipse 62% 36% at 50% 20%,
+      #fff,
+      rgb(255 255 255 / 0.15) 70%,
+      transparent 72%
+    ),
+    radial-gradient(
+      circle at 50% 78%,
+      #c8fbff,
+      #35bdee 38%,
+      #0a6fbd 70%,
+      #064a86
+    );
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.55),
+    0 10px 24px rgb(6 74 134 / 0.45);
+}
+
+.boot-orb::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 0 35%,
+    #9be66a 62%,
+    #e8ffcf 74%,
+    transparent 75%
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 6px),
+    #000 calc(100% - 5px)
+  );
+  animation: boot-spin 1.15s linear infinite;
+}
+
+.boot-name {
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+#status-text {
+  font-size: 15px;
+}
+
+.boot-bar {
+  width: 100%;
+  height: 22px;
+  overflow: hidden;
+  border: 1px solid #5c8f2c;
+  border-radius: 12px;
+  background: linear-gradient(#cfdcc4, #f3f9ed);
+  box-shadow: inset 0 1px 3px rgb(3 44 68 / 0.25);
+}
+
+.boot-bar span {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(#e4ffbf, #9fe04e 46%, #66bd1c 52%, #a7e85c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms ease-out;
+}
+
+.boot-bar span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.85) 50%,
+    transparent 65%
+  );
+  animation: boot-shine 1.4s ease-in-out infinite;
+}
+
+.boot-percent {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.failed .boot-bar,
+.failed .boot-percent {
+  display: none;
+}
+.failed .boot-orb::after {
+  animation: none;
+  opacity: 0;
+}
+
+#retry {
+  min-height: 46px;
+  padding: 0 26px;
+  border: 1px solid #0b6f9e;
+  border-radius: 24px;
+  background: linear-gradient(#f0fdff, #a5ecfb 48%, #4cc4ee 52%, #a5ecfb);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+  color: #042a44;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#retry:focus-visible {
+  outline: 3px solid #042a44;
+  outline-offset: 3px;
+}
+
+@keyframes boot-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes boot-shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes boot-rise {
+  to {
+    translate: var(--drift) -140vh;
+  }
+}
+
+@keyframes boot-leave {
+  35% {
+    scale: 1.02;
+    opacity: 1;
+  }
+  to {
+    scale: 1.18;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-bubbles {
+    display: none;
+  }
+  .boot-orb::after,
+  .boot-bar span::after,
+  #status.leaving {
+    animation: none;
+  }
+  .boot-bar span {
+    transition: none;
+  }
+}

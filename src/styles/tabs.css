@@ -1,0 +1,115 @@
+.edge-tab {
+  position: fixed;
+  z-index: 1;
+  top: 46%;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px 18px 12px;
+  border: 1px solid #3f7a12;
+  border-right: 0;
+  border-radius: 26px 0 0 26px;
+  background: linear-gradient(
+    90deg,
+    #f8ffe9,
+    #d3f58f 48%,
+    #8fd13c 52%,
+    #d3f58f
+  );
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.7),
+    0 10px 24px rgb(3 44 68 / 0.32);
+  color: #042a44;
+  font-family: Frutiger, "Segoe UI", "Open Sans", "Noto Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    padding-right 180ms ease,
+    filter 160ms ease,
+    translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 320ms,
+    opacity 360ms ease 320ms,
+    visibility 0s;
+}
+
+.edge-tab[hidden] {
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  translate: 100% 0;
+  pointer-events: none;
+  transition:
+    translate 380ms cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 380ms ease-in,
+    visibility 0s linear 380ms;
+}
+.edge-tab:hover {
+  padding-right: 20px;
+  filter: brightness(1.06);
+}
+
+.edge-tab:focus-visible {
+  outline: 3px solid #042a44;
+  outline-offset: 3px;
+}
+
+.edge-tab .lens {
+  width: 36px;
+  height: 36px;
+  border-color: #3f7a12;
+  background: radial-gradient(
+    circle at 50% 20%,
+    #fff 0 14%,
+    #e4fbb8 48%,
+    #9bdc4a
+  );
+}
+
+.edge-tab-label {
+  writing-mode: vertical-rl;
+}
+
+.edge-tab.left {
+  right: auto;
+  left: 0;
+  padding: 12px 12px 18px 10px;
+  border-right: 1px solid #3f7a12;
+  border-left: 0;
+  border-radius: 0 26px 26px 0;
+  transition:
+    padding-left 180ms ease,
+    filter 160ms ease,
+    translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 320ms,
+    opacity 360ms ease 320ms,
+    visibility 0s;
+}
+
+.edge-tab.left[hidden] {
+  translate: -100% 0;
+  transition:
+    translate 380ms cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 380ms ease-in,
+    visibility 0s linear 380ms;
+}
+
+.edge-tab.left:hover {
+  padding-left: 20px;
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .edge-tab {
+    top: 24%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-tab,
+  .edge-tab.left,
+  .edge-tab[hidden],
+  .edge-tab.left[hidden] {
+    transition: none;
+  }
+}

@@ -1,0 +1,231 @@
+.shelf-spot,
+.console-spot {
+  position: fixed;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.shelf-spot {
+  border: 0;
+  outline: none;
+  cursor: zoom-in;
+}
+
+.shelf-chip {
+  position: absolute;
+  top: calc(100% - 14px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 20px 6px 6px;
+  border: 1px solid #0b6f9e;
+  border-radius: 24px;
+  background: linear-gradient(#f0fdff, #a5ecfb 48%, #4cc4ee 52%, #a5ecfb);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.7),
+    0 8px 18px rgb(3 44 68 / 0.3);
+  color: #042a44;
+  font-family: Frutiger, "Segoe UI", "Open Sans", "Noto Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.94);
+  transition:
+    opacity 160ms ease,
+    transform 220ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  pointer-events: none;
+}
+
+.lens {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #0b6f9e;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 20%,
+    #fff 0 14%,
+    #bdf0fd 48%,
+    #5ac9ef
+  );
+}
+
+.lens svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #063f5e;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.shelf-spot:hover .shelf-chip,
+.shelf-spot:focus-visible .shelf-chip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.shelf-spot:focus-visible .shelf-chip {
+  outline: 3px solid #042a44;
+  outline-offset: 3px;
+}
+
+.console-spot:focus-visible {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #06324f;
+  outline: none;
+}
+
+.shelf-spot[hidden],
+.console-spot[hidden],
+.aero-back[hidden],
+.aero-popup[hidden],
+.shelf-notice[hidden] {
+  display: none;
+}
+
+.aero-back {
+  position: fixed;
+  z-index: 2;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 34px 6px 7px;
+  overflow: hidden;
+  border: 1px solid #0b6f9e;
+  border-radius: 30px;
+  background: linear-gradient(#f0fdff, #a5ecfb 48%, #4cc4ee 52%, #a5ecfb);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.75),
+    0 10px 24px rgb(3 44 68 / 0.35);
+  color: #042a44;
+  font-family: Frutiger, "Segoe UI", "Open Sans", "Noto Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition:
+    transform 220ms cubic-bezier(0.2, 1.4, 0.4, 1),
+    filter 160ms ease;
+  animation: back-in 360ms cubic-bezier(0.2, 1.3, 0.35, 1) backwards;
+}
+
+.aero-back .lens {
+  width: 42px;
+  height: 42px;
+}
+.aero-back .lens svg {
+  width: 24px;
+  height: 24px;
+}
+
+.aero-back:hover {
+  filter: brightness(1.07) saturate(1.1);
+  transform: translateX(-50%) translateY(-3px) scale(1.04);
+}
+
+.aero-back:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.aero-back:focus-visible {
+  outline: 3px solid #042a44;
+  outline-offset: 3px;
+}
+
+@keyframes back-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(40px) scale(0.9);
+  }
+}
+
+.aero-popup {
+  position: fixed;
+  z-index: 2;
+  width: min(300px, calc(100vw - 24px));
+  padding: 14px 16px 12px;
+  border: 1px solid #0b6f9e;
+  border-radius: 14px;
+  background: linear-gradient(#ffffff, #e9faff 46%, #c8eefc 50%, #eefbff);
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 12px 28px rgb(3 44 68 / 0.35);
+  color: #06324f;
+  pointer-events: none;
+  animation: pop 160ms ease-out;
+}
+
+.aero-popup::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: var(--tail, 50%);
+  width: 14px;
+  height: 14px;
+  border-right: 1px solid #0b6f9e;
+  border-bottom: 1px solid #0b6f9e;
+  background: #eefbff;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.aero-popup.below::after {
+  top: -8px;
+  bottom: auto;
+  background: #fff;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.aero-popup h2 {
+  margin-bottom: 6px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.aero-popup p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.aero-popup .credit {
+  margin-top: 8px;
+  color: #28536c;
+  font-size: 12px;
+}
+
+.shelf-notice {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  transform: translateX(-50%);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aero-popup {
+    animation: none;
+  }
+  .shelf-chip,
+  .aero-back {
+    transition: none;
+    animation: none;
+  }
+}

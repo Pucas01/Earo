@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  padding: 24px 16px;
+  background: #d9f4ff;
+  color: #042a44;
+  font:
+    16px/1.45 "Segoe UI",
+    "Open Sans",
+    "Noto Sans",
+    sans-serif;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+form[hidden] {
+  display: none;
+}
+input {
+  flex: 1 1 220px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #3d7894;
+  border-radius: 8px;
+  font: inherit;
+}
+button {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid #0b6f9e;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.go {
+  border-color: #3f7a12;
+  background: #cdf288;
+}
+button.danger {
+  border-color: #9c1022;
+  color: #9c1022;
+}
+:focus-visible {
+  outline: 3px solid #042a44;
+  outline-offset: 2px;
+}
+li input {
+  flex: none;
+}
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+li img {
+  max-width: 100%;
+  max-height: 360px;
+  align-self: flex-start;
+  border: 1px solid #9cc7da;
+}
+.message {
+  white-space: pre-wrap;
+}
+.meta {
+  color: #28536c;
+  font-size: 14px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

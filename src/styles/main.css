@@ -1,0 +1,24 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+main {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(#2f8fe0, #bfeaff 55%, #3aa6c9);
+  color: #06324f;
+  font-family: Frutiger, "Segoe UI", "Open Sans", "Noto Sans", sans-serif;
+}
+
+#stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

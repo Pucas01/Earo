@@ -1,0 +1,31 @@
+{
+ "button": {
+  "file": "button.ogg",
+  "volume": 0.6
+ },
+ "button_w": {
+  "file": "button_w.ogg",
+  "volume": 0.55
+ },
+ "button_l_on": {
+  "file": "button_l_on.ogg",
+  "volume": 0.7,
+  "loop": [
+   0.6503401360544218,
+   1.8668480725623582
+  ],
+  "release": 0.5
+ },
+ "button_l_off": {
+  "file": "button_l_off.ogg",
+  "volume": 0.88
+ },
+ "scratch": {
+  "file": "scratch.ogg",
+  "volume": 0.45
+ },
+ "scratch_w": {
+  "file": "scratch_w.ogg",
+  "volume": 0.65
+ }
+}

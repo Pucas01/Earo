@@ -1,0 +1,45 @@
+.figure-spot {
+  pointer-events: none;
+}
+.figure-spot .shelf-chip {
+  top: 46%;
+}
+
+.figure-spot.hovered .shelf-chip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#stage.turnable {
+  cursor: grab;
+  touch-action: none;
+}
+#stage.turnable.pointing {
+  cursor: pointer;
+}
+#stage.turnable:active {
+  cursor: grabbing;
+}
+
+.aero-window.royal {
+  --top: #eef5ff;
+  --mid: #bcd4ff;
+  --low: #7fa6f5;
+  --edge: #12308f;
+}
+.song-stack.solo {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 460px;
+}
+.song-note {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .song-stack.solo {
+    width: auto;
+    grid-template-rows: none;
+  }
+}

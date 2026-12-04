@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Home</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/shelf.css" />
+    <link rel="stylesheet" href="/src/styles/about.css" />
+    <link rel="stylesheet" href="/src/styles/loader.css" />
+    <link rel="stylesheet" href="/src/styles/tabs.css" />
+    <link rel="stylesheet" href="/src/styles/manga.css" />
+    <link rel="stylesheet" href="/src/styles/guestbook.css" />
+    <link rel="stylesheet" href="/src/styles/ado.css" />
+    <link rel="stylesheet" href="/src/styles/wiiu.css" />
+    <link rel="stylesheet" href="/src/styles/settings.css" />
+  </head>
+  <body>
+    <main class="loading">
+      <canvas
+        id="stage"
+        role="img"
+        aria-label="Natsuki sitting on an aqua block in a sunny 3D scene, playing on a Wii U GamePad next to a TV on a stand."
+      ></canvas>
+      <div id="status">
+        <div class="boot-bubbles" aria-hidden="true">
+          <span
+            style="
+              --x: 6%;
+              --size: 9vmin;
+              --time: 11s;
+              --delay: 0s;
+              --drift: 4vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 17%;
+              --size: 4vmin;
+              --time: 8s;
+              --delay: -3s;
+              --drift: -2vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 27%;
+              --size: 14vmin;
+              --time: 15s;
+              --delay: -9s;
+              --drift: 3vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 39%;
+              --size: 6vmin;
+              --time: 10s;
+              --delay: -5s;
+              --drift: 5vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 58%;
+              --size: 3.5vmin;
+              --time: 7s;
+              --delay: -1s;
+              --drift: -3vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 66%;
+              --size: 11vmin;
+              --time: 13s;
+              --delay: -7s;
+              --drift: -4vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 78%;
+              --size: 5vmin;
+              --time: 9s;
+              --delay: -4s;
+              --drift: 2vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 87%;
+              --size: 16vmin;
+              --time: 16s;
+              --delay: -12s;
+              --drift: -5vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 93%;
+              --size: 4vmin;
+              --time: 8.5s;
+              --delay: -6s;
+              --drift: -2vw;
+            "
+          ></span>
+          <span
+            style="
+              --x: 49%;
+              --size: 8vmin;
+              --time: 12s;
+              --delay: -10s;
+              --drift: 3vw;
+            "
+          ></span>
+        </div>
+        <div class="boot-card">
+          <div class="boot-orb" aria-hidden="true"></div>
+          <p class="boot-name">Earo</p>
+          <p id="status-text" role="status">Booting...</p>
+          <div
+            class="boot-bar"
+            role="progressbar"
+            aria-label="Loading progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span></span>
+          </div>
+          <p class="boot-percent" aria-hidden="true">0%</p>
+          <button id="retry" type="button" hidden>Reload page</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
