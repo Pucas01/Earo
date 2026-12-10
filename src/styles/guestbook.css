@@ -113,12 +113,10 @@
 }
 
 .guest-wall {
-  display: grid;
+  display: block;
   flex: 1;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-content: start;
-  align-items: start;
-  gap: 30px 24px;
+  column-count: 5;
+  column-gap: 24px;
   min-height: 0;
   padding: 34px 34px 44px;
   overflow-y: auto;
@@ -139,7 +137,9 @@
   flex-direction: column;
   gap: 10px;
   min-width: 0;
+  margin-bottom: 30px;
   padding: 24px 16px 14px;
+  break-inside: avoid;
   background: var(--paper);
   box-shadow: 0 7px 14px rgb(3 44 68 / 0.24);
   overflow-wrap: anywhere;
@@ -238,7 +238,7 @@
   font-size: 20px;
 }
 .guest-board.tall .guest-wall {
-  grid-template-columns: minmax(0, 1fr);
+  column-count: 1;
   padding: 28px 28px 36px;
 }
 
