@@ -252,8 +252,17 @@ function start() {
   );
 }
 
+const phone = window.matchMedia(
+  "(pointer: coarse) and (hover: none) and (max-width: 900px), (pointer: coarse) and (hover: none) and (max-height: 500px)",
+);
+
 try {
-  start();
+  if (phone.matches) {
+    loader.block(
+      "This site doesn't work on phones yet. you dont understand how hard that shit is.",
+    );
+    phone.addEventListener("change", () => location.reload());
+  } else start();
 } catch (error) {
   loader.fail(
     "This page needs WebGL. Turn on hardware acceleration or try another browser.",

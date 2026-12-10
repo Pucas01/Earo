@@ -49,6 +49,15 @@ export function createLoader(main) {
     retry.hidden = false;
   }
 
+  function block(message) {
+    done = true;
+    clearTimeout(slow);
+    screen.hidden = false;
+    screen.classList.add("failed");
+    text.textContent = message;
+    retry.hidden = true;
+  }
+
   function finish() {
     if (done) return;
     done = true;
@@ -71,5 +80,5 @@ export function createLoader(main) {
     );
   }
 
-  return { fail, finish };
+  return { block, fail, finish };
 }
