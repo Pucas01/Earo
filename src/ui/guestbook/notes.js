@@ -106,23 +106,54 @@ export function createNotes(container, onChange) {
   }
 
   let loading = false;
+  let cards = [];
+  let columns = 0;
   wall.addEventListener("scroll", onChange, { passive: true });
+
+  const columnsWanted = () =>
+    Number.parseInt(getComputedStyle(wall).getPropertyValue("--columns")) || 1;
+
+  function arrange() {
+    columns = columnsWanted();
+    const stacks = Array.from({ length: columns }, () =>
+      element("ul", "guest-stack"),
+    );
+    cards.forEach((item, i) => stacks[i % columns].append(item));
+    wall.replaceChildren(
+      ...(cards.length
+        ? stacks.map((stack) => {
+            const column = element("li", "guest-column");
+            column.append(stack);
+            return column;
+          })
+        : []),
+    );
+  }
+
+  new ResizeObserver(() => {
+    if (cards.length && columnsWanted() !== columns) {
+      arrange();
+      onChange();
+    }
+  }).observe(node);
 
   async function refresh() {
     if (loading) return;
     loading = true;
-    if (!wall.children.length)
+    if (!cards.length)
       state.replaceChildren(element("p", "", "Fetching notes..."));
     try {
       const notes = await readNotes();
-      wall.replaceChildren(...notes.map(card));
+      cards = notes.map(card);
+      arrange();
       state.replaceChildren(
         ...(notes.length
           ? []
           : [element("p", "", "No notes yet. Be the first to pin one.")]),
       );
     } catch (error) {
-      wall.replaceChildren();
+      cards = [];
+      arrange();
       state.replaceChildren(
         element("p", "", error.message),
         button("guest-button", "Try again", refresh),

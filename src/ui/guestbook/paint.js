@@ -178,7 +178,8 @@ export function paintBoard(canvas, root, pixels) {
     ctx.beginPath();
     ctx.rect(area.x, area.y, area.width, area.height);
     ctx.clip();
-    for (const note of wall.children) paper(ctx, note, root, wall.scrollTop);
+    for (const note of wall.querySelectorAll(".guest-note"))
+      paper(ctx, note, root, wall.scrollTop);
     ctx.restore();
   }
   for (const words of root.querySelectorAll(".guest-state p"))
