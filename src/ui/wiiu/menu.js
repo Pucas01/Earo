@@ -861,10 +861,9 @@ export function createWiiUMenu() {
     const actions = element("div", "pd-actions");
     const back = button("pd-back");
     back.textContent = "Back";
-    actions.append(
-      link("um-btn pd-btn", project.href, project.linkLabel),
-      back,
-    );
+    if (project.href)
+      actions.append(link("um-btn pd-btn", project.href, project.linkLabel));
+    actions.append(back);
     sheet.append(element("h2", "pd-title", project.label), content, actions);
     overlay.append(backdrop, sheet);
     backdrop.addEventListener("click", () => shut());

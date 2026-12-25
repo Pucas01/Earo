@@ -25,6 +25,12 @@ export const webrings = [
 
 export const projects = [
   {
+    label: "Stratus",
+    description: "My own C++ graphics library. It runs this website.",
+    details: ["Vulkan, D3D12, Metal, OpenGL, OpenGL ES and WebGPU"],
+    image: art("projects/stratus.svg"),
+  },
+  {
     label: "Courage Reborn",
     description: "A PC port of The Legend of Zelda: Twilight Princess.",
     image: art("projects/WolfSymbol-512.png"),

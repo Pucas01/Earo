@@ -26,6 +26,7 @@ const TYPES = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".ttf": "font/ttf",
+  ".wasm": "application/wasm",
   ".wav": "audio/wav",
   ".webm": "video/webm",
   ".webp": "image/webp",
@@ -42,6 +43,7 @@ const SQUEEZABLE = new Set([
   ".obj",
   ".svg",
   ".ttf",
+  ".wasm",
 ]);
 const squeezed = new Map();
 const brotli = promisify(brotliCompress);

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createStratusRenderer } from "../render/stratusRenderer.js";
 import { onChange, settings } from "../settings.js";
 import { createTitleOverlay } from "./titleOverlay.js";
 import { createRhythmGame } from "./rhythmGame.js";
@@ -61,18 +62,10 @@ function blendOf(flags) {
   };
 }
 
-export function createPvPlayer({ base, canvas, song, preserve = false }) {
+export function createPvPlayer({ base, canvas, song }) {
   const url = (path) => `${base}tairu/pv703/${path}`;
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    powerPreference: "high-performance",
-    preserveDrawingBuffer: preserve,
-  });
-  renderer.setPixelRatio(1);
-  renderer.setSize(canvas.width, canvas.height, false);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
+  let renderer = null;
+  let disposed = false;
   canvas.style.filter = "contrast(1.08) saturate(1.22) brightness(1.04)";
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x3ec8ff);
@@ -177,10 +170,6 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
     return geometry;
   }
 
-  const toonMaterials = [];
-  const lightWorld = new THREE.Vector3(2, 4, 3).normalize();
-  const lightView = new THREE.Vector3();
-
   function rampTexture(path) {
     if (!textures.has(path)) {
       const loaded = loader.load(url(path));
@@ -195,135 +184,37 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
     return textures.get(path);
   }
 
-  function toonRamp(material, ramp, specStrength = 0.16, rimStrength = 0.24) {
-    material.customProgramCacheKey = () => "pv-toon-ramp";
-    material.onBeforeCompile = (shader) => {
-      shader.uniforms.rampMap = { value: ramp };
-      shader.uniforms.lightDir = { value: new THREE.Vector3() };
-      shader.uniforms.specStrength = { value: specStrength };
-      shader.uniforms.rimStrength = { value: rimStrength };
-      toonMaterials.push(shader.uniforms.lightDir);
-      shader.vertexShader = shader.vertexShader
-        .replace(
-          "#include <common>",
-          "#include <common>\nvarying vec3 vToonNormal;\nvarying vec3 vToonView;",
-        )
-        .replace(
-          "#include <skinning_vertex>",
-          "#include <skinning_vertex>\nvToonNormal = normalize(transformedNormal);",
-        )
-        .replace(
-          "#include <project_vertex>",
-          "#include <project_vertex>\nvToonView = -mvPosition.xyz;",
-        );
-      shader.fragmentShader = shader.fragmentShader
-        .replace(
-          "#include <common>",
-          "#include <common>\nvarying vec3 vToonNormal;\nvarying vec3 vToonView;\nuniform sampler2D rampMap;\nuniform vec3 lightDir;\nuniform float specStrength;\nuniform float rimStrength;",
-        )
-        .replace(
-          "#include <opaque_fragment>",
-          `
-          vec3 N = normalize(vToonNormal);
-          vec3 V = normalize(vToonView);
-          vec3 H = normalize(lightDir + V);
-          vec3 gammaColor = pow(max(outgoingLight, vec3(0.0)), vec3(1.0 / 2.2));
-          float lit = clamp(dot(N, lightDir) * 0.5 + 0.5, 0.0, 1.0);
-          gammaColor *= texture2D(rampMap, vec2(lit, 0.5)).rgb;
-          float spec = pow(max(dot(N, H), 0.0), 28.0) * specStrength;
-          float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * rimStrength;
-          gammaColor += vec3(spec) + vec3(0.58, 0.88, 1.0) * rim;
-          outgoingLight = pow(max(gammaColor, vec3(0.0)), vec3(2.2));
-          #include <opaque_fragment>`,
-        );
-    };
-  }
-
-  function updateLights() {
-    camera.updateMatrixWorld();
-    lightView.copy(lightWorld).transformDirection(camera.matrixWorldInverse);
-    for (const uniform of toonMaterials) uniform.value.copy(lightView);
+  function toonRamp(material, ramp, specular = 0.16, rim = 0.24) {
+    Object.assign(material.userData, {
+      stratus: "pvToon",
+      ramp,
+      specular,
+      rim,
+    });
   }
 
   let stageEffects = [];
   const waterUniforms = [];
 
-  function applyStageLightMap(material, map) {
-    material.customProgramCacheKey = () => "pv-stage-lightmap";
-    material.onBeforeCompile = (shader) => {
-      shader.uniforms.stageLightMap = { value: map };
-      shader.vertexShader = shader.vertexShader
-        .replace(
-          "#include <common>",
-          "#include <common>\nattribute vec2 aStageUv1;\nvarying vec2 vStageUv1;",
-        )
-        .replace(
-          "#include <uv_vertex>",
-          "#include <uv_vertex>\nvStageUv1 = aStageUv1;",
-        );
-      shader.fragmentShader = shader.fragmentShader
-        .replace(
-          "#include <common>",
-          "#include <common>\nuniform sampler2D stageLightMap;\nvarying vec2 vStageUv1;",
-        )
-        .replace(
-          "#include <map_fragment>",
-          "#include <map_fragment>\ndiffuseColor.rgb *= texture2D(stageLightMap, vStageUv1).rgb;",
-        );
-    };
-  }
-
   function applyWaterShader(material) {
     const bump = texture("stex/stg_002.webp");
     bump.colorSpace = THREE.NoColorSpace;
-    const env = texture("stex/stg_065.webp");
-    material.onBeforeCompile = (shader) => {
-      const timeUniform = { value: 0 };
-      shader.uniforms.waterTime = timeUniform;
-      shader.uniforms.waterBump = { value: bump };
-      shader.uniforms.waterEnv = { value: env };
-      waterUniforms.push(timeUniform);
-      shader.vertexShader = shader.vertexShader
-        .replace(
-          "#include <common>",
-          "#include <common>\nvarying vec2 vWaterUv;\nvarying vec3 vWaterWorld;",
-        )
-        .replace(
-          "#include <begin_vertex>",
-          "#include <begin_vertex>\nvWaterUv = uv;\nvWaterWorld = (modelMatrix * vec4(position, 1.0)).xyz;",
-        );
-      shader.fragmentShader = shader.fragmentShader
-        .replace(
-          "#include <common>",
-          "#include <common>\nuniform float waterTime;\nuniform sampler2D waterBump;\nuniform sampler2D waterEnv;\nvarying vec2 vWaterUv;\nvarying vec3 vWaterWorld;",
-        )
-        .replace(
-          "#include <opaque_fragment>",
-          `
-          vec2 n1 = texture2D(waterBump, vWaterUv * 2.2 + vec2(waterTime * 0.05, waterTime * 0.035)).rg * 2.0 - 1.0;
-          vec2 n2 = texture2D(waterBump, vWaterUv * 2.8 - vec2(waterTime * 0.04, -waterTime * 0.045)).rg * 2.0 - 1.0;
-          vec2 dn = (n1 + n2) * 0.5;
-          vec3 N = normalize(vec3(dn.x * 0.7, 1.0, dn.y * 0.7));
-          vec3 V = normalize(cameraPosition - vWaterWorld);
-          vec3 R = reflect(-V, N);
-          vec2 envUv = vec2(atan(R.x, R.z) / 6.2831853 + 0.5, clamp(0.5 - R.y * 0.5, 0.02, 0.98));
-          vec3 refl = texture2D(waterEnv, envUv).rgb;
-          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 1.8);
-          float crest = smoothstep(0.18, 0.72, (dn.x - dn.y) * 0.7 + 0.45);
-          vec3 base = vec3(0.06, 0.58, 0.92);
-          vec3 surface = mix(base, refl * 1.15, 0.45 + 0.45 * fresnel);
-          outgoingLight = mix(surface, vec3(0.82, 0.99, 1.0), crest * 0.58);
-          diffuseColor.a = 0.76;
-          #include <opaque_fragment>`,
-        );
-    };
+    const environment = texture("stex/stg_065.webp");
+    const time = { value: 0 };
+    waterUniforms.push(time);
+    Object.assign(material.userData, {
+      stratus: "pvWater",
+      bump,
+      environment,
+      time,
+    });
   }
 
   function stageMeshFrom(buffer, entry) {
     const geometry = geometryFrom(buffer, entry, false);
     if (entry.uv1 !== undefined) {
       geometry.setAttribute(
-        "aStageUv1",
+        "uv1",
         new THREE.BufferAttribute(
           new Float32Array(buffer, entry.uv1, entry.n * 2),
           2,
@@ -375,8 +266,11 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
           shininess: isFoliage ? 4 : 52,
         });
     if (isWater) applyWaterShader(material);
-    else if (entry.tex1 && !isGlow)
-      applyStageLightMap(material, texture(`stex/${entry.tex1}`));
+    else if (!isGlow)
+      Object.assign(material.userData, {
+        stratus: "stage",
+        lightMap: entry.tex1 ? texture(`stex/${entry.tex1}`) : null,
+      });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.renderOrder = isTransparent ? 2 : 0;
     mesh.frustumCulled = false;
@@ -568,6 +462,10 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
 
   async function load() {
     if (assets) return;
+    const created = await createStratusRenderer(canvas);
+    if (disposed) return created.dispose();
+    renderer = created;
+    renderer.setSize(canvas.width, canvas.height);
     const [
       mikuMeta,
       mikuBuffer,
@@ -597,6 +495,11 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
         height: canvas.height,
       }),
     ]);
+    if (disposed) {
+      overlay.dispose();
+      game.dispose();
+      return;
+    }
     titleOverlay = overlay;
     rhythmGame = game;
     const animation = new Uint16Array(packed);
@@ -607,7 +510,6 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
     poseStage(0);
     poseMiku(0);
     poseCamera(0);
-    updateLights();
     renderer.render(scene, camera);
     titleOverlay.render(0);
     rhythmGame.render(0);
@@ -643,7 +545,6 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
     poseStage(time);
     poseMiku(time);
     poseCamera(time);
-    updateLights();
     renderer.render(scene, camera);
     titleOverlay?.render(time);
     rhythmGame?.render(time);
@@ -679,7 +580,8 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
     textures.forEach((map) => map.dispose());
     titleOverlay?.dispose();
     rhythmGame?.dispose();
-    renderer.dispose();
+    disposed = true;
+    renderer?.dispose();
     canvas.style.filter = "";
     audio.src = "";
     stopVolume();
@@ -696,7 +598,6 @@ export function createPvPlayer({ base, canvas, song, preserve = false }) {
       camera.fov = 30;
       camera.updateProjectionMatrix();
     }
-    updateLights();
     renderer.render(scene, camera);
     titleOverlay?.render(time);
     rhythmGame?.render(time);

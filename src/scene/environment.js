@@ -1,24 +1,8 @@
 import * as THREE from "three";
-import { Reflector } from "three/addons/objects/Reflector.js";
 import { createCity, HILLS } from "./city.js";
 
 const HORIZON = new THREE.Color("#d4f3ff");
 const SUN_DIR = new THREE.Vector3(-0.45, 0.42, -0.79).normalize();
-
-const NOISE = `
-  float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-  float noise(vec2 p) {
-    vec2 i = floor(p), f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
-               mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
-  }
-  float fbm(vec2 p) {
-    float v = 0.0, a = 0.5;
-    for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; }
-    return v;
-  }
-`;
 
 const GRASS = [
   ["#3c9a1e", "#c4ee3c"],
@@ -28,6 +12,7 @@ const GRASS = [
 
 function createSky(time) {
   const material = new THREE.ShaderMaterial({
+    userData: { stratus: "sky" },
     side: THREE.BackSide,
     depthWrite: false,
     uniforms: {
@@ -37,90 +22,19 @@ function createSky(time) {
       horizon: { value: HORIZON },
       sunDir: { value: SUN_DIR },
     },
-    vertexShader: `
-      varying vec3 vDir;
-      void main() {
-        vDir = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform float time;
-      uniform vec3 zenith, mid, horizon, sunDir;
-      varying vec3 vDir;
-      ${NOISE}
-      void main() {
-        vec3 d = normalize(vDir);
-        float h = max(d.y, 0.0);
-        vec3 col = mix(horizon, mid, smoothstep(0.0, 0.1, h));
-        col = mix(col, zenith, smoothstep(0.07, 0.34, h));
-
-        vec2 p = d.xz / (d.y + 0.22) * 1.7 + vec2(time * 0.006, 0.0);
-        float cloud = smoothstep(0.5, 0.82, fbm(p + fbm(p * 1.9) * 0.6));
-        cloud *= smoothstep(0.015, 0.14, d.y);
-        col = mix(col, vec3(1.0), cloud * 0.92);
-
-        float bearing = atan(d.x, -d.z);
-        float heap = fbm(vec2(bearing * 4.2 + 3.1, 0.7 + time * 0.002));
-        float puff = fbm(vec2(bearing * 17.0, d.y * 38.0) + time * 0.004);
-        float crest = 0.012 + 0.17 * smoothstep(0.34, 0.74, heap) + (puff - 0.5) * 0.065;
-        float bank = (1.0 - smoothstep(crest - 0.012, crest + 0.006, d.y)) * step(-0.02, d.y);
-        float shade = fbm(vec2(bearing * 11.0 + 7.0, d.y * 24.0));
-        vec3 cumulus = mix(vec3(0.62, 0.8, 0.96), vec3(1.0), clamp(smoothstep(0.34, 0.66, shade) * 0.7 + smoothstep(crest - 0.07, crest, d.y) * 0.65, 0.0, 1.0));
-        cumulus = mix(horizon, cumulus, smoothstep(0.0, 0.07, d.y));
-        col = mix(col, cumulus, bank);
-
-        vec3 star = normalize(vec3(0.2, 0.142, -0.97));
-        vec3 across = normalize(cross(star, vec3(0.0, 1.0, 0.0)));
-        vec2 from = vec2(dot(d, across), dot(d, cross(across, star)));
-        float near = length(from);
-        float turn = atan(from.y, from.x);
-        float rays = pow(abs(cos(turn * 3.0)), 40.0) * exp(-near * 55.0);
-        float glow = exp(-near * 190.0) * 1.6 + exp(-near * 38.0) * 0.38;
-        col += vec3(0.95, 0.98, 1.0) * (rays * 0.95 + glow) * step(0.0, dot(d, star));
-
-        float sun = max(dot(d, sunDir), 0.0);
-        col += vec3(1.0, 0.97, 0.86) * (pow(sun, 900.0) * 1.4 + pow(sun, 22.0) * 0.28);
-
-        gl_FragColor = vec4(col, 1.0);
-        #include <colorspace_fragment>
-      }
-    `,
   });
   return new THREE.Mesh(new THREE.SphereGeometry(400, 48, 24), material);
 }
 
 function createHill(x, z, width, height, depth, base, crest) {
   const material = new THREE.ShaderMaterial({
+    userData: { stratus: "hill" },
     uniforms: {
       base: { value: new THREE.Color(base) },
       crest: { value: new THREE.Color(crest) },
       haze: { value: HORIZON },
       sunDir: { value: SUN_DIR },
     },
-    vertexShader: `
-      varying vec3 vNormal2, vLocal, vWorld;
-      void main() {
-        vLocal = position;
-        vNormal2 = normalize(mat3(modelMatrix) * (normal / vec3(dot(modelMatrix[0].xyz, modelMatrix[0].xyz), dot(modelMatrix[1].xyz, modelMatrix[1].xyz), dot(modelMatrix[2].xyz, modelMatrix[2].xyz))));
-        vec4 w = modelMatrix * vec4(position, 1.0);
-        vWorld = w.xyz;
-        gl_Position = projectionMatrix * viewMatrix * w;
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 base, crest, haze, sunDir;
-      varying vec3 vNormal2, vLocal, vWorld;
-      ${NOISE}
-      void main() {
-        float light = clamp(dot(normalize(vNormal2), normalize(sunDir + vec3(0.0, 0.5, 0.9))), 0.0, 1.0);
-        vec3 col = mix(base, crest, smoothstep(0.1, 1.0, vLocal.y * 0.5 + light * 0.6));
-        col *= 0.9 + 0.2 * fbm(vWorld.xz * 0.22);
-        col = mix(col, haze, smoothstep(70.0, 260.0, length(vWorld.xz)) * 0.8);
-        gl_FragColor = vec4(col, 1.0);
-        #include <colorspace_fragment>
-      }
-    `,
   });
   const hill = new THREE.Mesh(
     new THREE.SphereGeometry(1, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2),
@@ -132,64 +46,17 @@ function createHill(x, z, width, height, depth, base, crest) {
 }
 
 function createWater(time) {
-  const shader = {
+  const material = new THREE.ShaderMaterial({
+    userData: { stratus: "water" },
     uniforms: {
-      color: { value: null },
-      tDiffuse: { value: null },
-      textureMatrix: { value: null },
-      time: { value: 0 },
+      time,
       deep: { value: new THREE.Color("#0b86ad") },
       haze: { value: HORIZON },
     },
-    vertexShader: `
-      uniform mat4 textureMatrix;
-      varying vec4 vUv;
-      varying vec3 vWorld;
-      void main() {
-        vUv = textureMatrix * vec4(position, 1.0);
-        vec4 w = modelMatrix * vec4(position, 1.0);
-        vWorld = w.xyz;
-        gl_Position = projectionMatrix * viewMatrix * w;
-      }
-    `,
-    fragmentShader: `
-      uniform sampler2D tDiffuse;
-      uniform float time;
-      uniform vec3 deep, haze;
-      varying vec4 vUv;
-      varying vec3 vWorld;
-      ${NOISE}
-      void main() {
-        vec2 p = vWorld.xz;
-        vec2 wave = vec2(
-          noise(p * 0.75 + vec2(time * 0.35, 0.0)) - 0.5,
-          noise(p * 1.1 - vec2(0.0, time * 0.4)) - 0.5);
-        float calm = smoothstep(2.0, 14.0, length(p));
-        vec4 uv = vUv;
-        uv.xy += wave * uv.w * mix(0.004, 0.022, calm);
-        vec3 reflection = texture2DProj(tDiffuse, uv).rgb;
-
-        vec3 view = normalize(cameraPosition - vWorld);
-        float fresnel = pow(1.0 - max(view.y, 0.0), 3.0);
-        vec3 col = mix(deep, reflection, 0.45 + 0.45 * fresnel);
-
-        float glint = smoothstep(0.74, 0.9, noise(p * 2.4 + wave * 3.0 + time * 0.25));
-        col += glint * 0.1 * calm;
-        col = mix(col, haze, smoothstep(60.0, 300.0, length(p)));
-        gl_FragColor = vec4(col, 1.0);
-        #include <colorspace_fragment>
-      }
-    `,
-  };
-  const water = new Reflector(new THREE.CircleGeometry(390, 64), {
-    shader,
-    textureWidth: 1024,
-    textureHeight: 1024,
-    multisample: 4,
   });
+  const water = new THREE.Mesh(new THREE.CircleGeometry(390, 64), material);
   water.rotation.x = -Math.PI / 2;
   water.position.y = -0.35;
-  water.material.uniforms.time = time;
   return water;
 }
 
@@ -330,30 +197,10 @@ const elsewhere = [
 
 function createBubbles() {
   const material = new THREE.ShaderMaterial({
+    userData: { stratus: "bubble" },
     transparent: true,
     depthWrite: false,
     uniforms: { sunDir: { value: SUN_DIR } },
-    vertexShader: `
-      varying vec3 vN, vV;
-      void main() {
-        vec4 w = modelMatrix * vec4(position, 1.0);
-        vN = normalize(mat3(modelMatrix) * normal);
-        vV = cameraPosition - w.xyz;
-        gl_Position = projectionMatrix * viewMatrix * w;
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 sunDir;
-      varying vec3 vN, vV;
-      void main() {
-        vec3 n = normalize(vN), v = normalize(vV);
-        float edge = pow(1.0 - max(dot(n, v), 0.0), 2.2);
-        vec3 film = 0.75 + 0.25 * cos(6.2831 * (edge * 1.3 + vec3(0.0, 0.33, 0.67)));
-        float spec = pow(max(dot(reflect(-v, n), normalize(vec3(-0.5, 0.7, 0.5))), 0.0), 60.0);
-        gl_FragColor = vec4(mix(film, vec3(1.0), spec), clamp(edge * 0.85 + spec + 0.03, 0.0, 1.0));
-        #include <colorspace_fragment>
-      }
-    `,
   });
   const geometry = new THREE.SphereGeometry(1, 32, 20);
   const group = new THREE.Group();

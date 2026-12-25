@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="12 2.25 88 88" width="512" height="512">
+  <rect x="12" y="2.25" width="88" height="88" rx="14" fill="#1c2127"/>
+  <defs
+     id="defs7">
+    <linearGradient
+       id="soft"
+       x1="0"
+       x2="1"
+       y1="0"
+       y2="0">
+      <stop
+         offset="0"
+         stop-color="#8e9cab"
+         stop-opacity="0"
+         id="stop1" />
+      <stop
+         offset="0.3"
+         stop-color="#8e9cab"
+         id="stop2" />
+      <stop
+         offset="0.7"
+         stop-color="#8e9cab"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#8e9cab"
+         stop-opacity="0"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="trail"
+       x1="0"
+       x2="1"
+       y1="0"
+       y2="0">
+      <stop
+         offset="0"
+         stop-color="#8e9cab"
+         id="stop5" />
+      <stop
+         offset="0.55"
+         stop-color="#8e9cab"
+         id="stop6" />
+      <stop
+         offset="1"
+         stop-color="#8e9cab"
+         stop-opacity="0"
+         id="stop7" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#soft"
+       id="linearGradient73"
+       x1="10.304197"
+       y1="77.444176"
+       x2="19.523741"
+       y2="77.444176"
+       gradientTransform="scale(3.6878178,0.27116307)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       xlink:href="#soft"
+       id="linearGradient74"
+       x1="6.7082038"
+       y1="120.74767"
+       x2="17.888544"
+       y2="120.74767"
+       gradientTransform="scale(4.472136,0.2236068)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       xlink:href="#trail"
+       id="linearGradient75"
+       x1="5.2623482"
+       y1="150.50316"
+       x2="16.664103"
+       y2="150.50316"
+       gradientTransform="scale(4.5607017,0.2192645)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       xlink:href="#soft"
+       id="linearGradient76"
+       x1="4.2183075"
+       y1="234.69128"
+       x2="17.256712"
+       y2="234.69128"
+       gradientTransform="scale(5.2153619,0.19174125)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       xlink:href="#trail"
+       id="linearGradient77"
+       x1="5.8131838"
+       y1="245.64853"
+       x2="17.854778"
+       y2="245.64853"
+       gradientTransform="scale(4.8166378,0.2076137)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       xlink:href="#soft"
+       id="linearGradient78"
+       x1="3.8924947"
+       y1="292.87131"
+       x2="16.737726"
+       y2="292.87131"
+       gradientTransform="scale(5.138093,0.19462474)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       xlink:href="#soft"
+       id="linearGradient79"
+       x1="8.1044321"
+       y1="264.29984"
+       x2="18.59252"
+       y2="264.29984"
+       gradientTransform="scale(4.1952354,0.23836565)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       xlink:href="#soft"
+       id="linearGradient80"
+       x1="13.023647"
+       y1="222.51831"
+       x2="21.085905"
+       y2="222.51831"
+       gradientTransform="scale(3.2249031,0.31008684)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+
+    <rect
+       x="38"
+       y="21"
+       width="34"
+       height="2.5"
+       fill="url(#soft)"
+       id="rect8"
+       style="fill:url(#linearGradient73)" />
+    <rect
+       x="30"
+       y="27"
+       width="50"
+       height="2.5"
+       fill="url(#soft)"
+       id="rect9"
+       style="fill:url(#linearGradient74)" />
+    <rect
+       x="24"
+       y="33"
+       width="52"
+       height="2.5"
+       fill="url(#trail)"
+       id="rect10"
+       style="fill:url(#linearGradient75)" />
+    <rect
+       x="20"
+       y="39"
+       width="72"
+       height="2.5"
+       fill="#bfe8ff"
+       id="rect11" />
+    <rect
+       x="22"
+       y="45"
+       width="68"
+       height="2.5"
+       fill="url(#soft)"
+       id="rect12"
+       style="fill:url(#linearGradient76)" />
+    <rect
+       x="28"
+       y="51"
+       width="58"
+       height="2.5"
+       fill="url(#trail)"
+       opacity="0.8"
+       id="rect13"
+       style="fill:url(#linearGradient77)" />
+    <rect
+       x="20"
+       y="57"
+       width="66"
+       height="2.5"
+       fill="url(#soft)"
+       opacity="0.6"
+       id="rect14"
+       style="fill:url(#linearGradient78)" />
+    <rect
+       x="34"
+       y="63"
+       width="44"
+       height="2.5"
+       fill="url(#soft)"
+       opacity="0.4"
+       id="rect15"
+       style="fill:url(#linearGradient79)" />
+    <rect
+       x="42"
+       y="69"
+       width="26"
+       height="2.5"
+       fill="url(#soft)"
+       opacity="0.25"
+       id="rect16"
+       style="fill:url(#linearGradient80)" />
+</svg>

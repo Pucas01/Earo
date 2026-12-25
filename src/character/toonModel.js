@@ -6,80 +6,6 @@ export const HAND_SCALE = 0.84;
 const PER_METRE = 11.1 / 1.7157;
 const LIGHT = new THREE.Vector3(-0.45, 0.5, 0.75).normalize();
 
-const DISSOLVE = `
-  void dissolve(float solid) {
-    if (solid < 1.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= solid) discard;
-  }
-`;
-
-const toonVertex = `
-  #include <common>
-  #include <morphtarget_pars_vertex>
-  #include <skinning_pars_vertex>
-  varying vec2 vUv;
-  varying vec3 vNormalWorld;
-  void main() {
-    vUv = uv;
-    #include <beginnormal_vertex>
-    #include <skinbase_vertex>
-    #include <skinnormal_vertex>
-    #include <defaultnormal_vertex>
-    vNormalWorld = inverseTransformDirection(transformedNormal, viewMatrix);
-    #include <begin_vertex>
-    #include <morphtarget_vertex>
-    #include <skinning_vertex>
-    #include <project_vertex>
-  }
-`;
-
-const toonFragment = `
-  uniform sampler2D lit, shaded, shape;
-  uniform vec3 light;
-  uniform float solid;
-  varying vec2 vUv;
-  varying vec3 vNormalWorld;
-  ${DISSOLVE}
-  void main() {
-    dissolve(solid);
-    vec3 n = normalize(vNormalWorld) * (gl_FrontFacing ? 1.0 : -1.0);
-    float edge = 0.04 - (texture2D(shape, vUv).g - 0.5) * 0.25;
-    float amount = smoothstep(edge - 0.03, edge + 0.03, dot(n, light));
-    gl_FragColor = vec4(mix(texture2D(shaded, vUv).rgb, texture2D(lit, vUv).rgb, amount), 1.0);
-    #include <colorspace_fragment>
-  }
-`;
-
-const outlineVertex = `
-  #include <common>
-  #include <morphtarget_pars_vertex>
-  #include <skinning_pars_vertex>
-  attribute vec3 hullNormal;
-  attribute float _outline;
-  uniform float width;
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    #include <begin_vertex>
-    #include <morphtarget_vertex>
-    transformed += hullNormal * width * _outline;
-    #include <skinbase_vertex>
-    #include <skinning_vertex>
-    #include <project_vertex>
-  }
-`;
-
-const outlineFragment = `
-  uniform sampler2D lit;
-  uniform float solid;
-  varying vec2 vUv;
-  ${DISSOLVE}
-  void main() {
-    dissolve(solid);
-    gl_FragColor = vec4(texture2D(lit, vUv).rgb * 0.22, 1.0);
-    #include <colorspace_fragment>
-  }
-`;
-
 function addHullNormals(geometry) {
   const position = geometry.attributes.position;
   const normal = geometry.attributes.normal;
@@ -122,8 +48,7 @@ export async function loadToonModel(base, name) {
 
   const solid = { value: 1 };
   const toon = new THREE.ShaderMaterial({
-    vertexShader: toonVertex,
-    fragmentShader: toonFragment,
+    userData: { stratus: "toon" },
     side: THREE.DoubleSide,
     uniforms: {
       lit: { value: lit },
@@ -134,8 +59,7 @@ export async function loadToonModel(base, name) {
     },
   });
   const outline = new THREE.ShaderMaterial({
-    vertexShader: outlineVertex,
-    fragmentShader: outlineFragment,
+    userData: { stratus: "outline" },
     side: THREE.BackSide,
     uniforms: { lit: { value: lit }, width: { value: 0.0022 }, solid },
   });

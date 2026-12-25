@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createBookcase } from "./scene/bookcase.js";
 import { createEnvironment } from "./scene/environment.js";
 import { castFrom, createSun } from "./scene/shadows.js";
@@ -9,6 +8,8 @@ import { createAdoView } from "./ui/adoView.js";
 import { createGuestbookView } from "./ui/guestbookView.js";
 import { createLoader } from "./ui/loader.js";
 import { createMangaView } from "./ui/mangaView.js";
+import { createPerfOverlay, stratusStats } from "./ui/perfOverlay.js";
+import { createStratusRenderer } from "./render/stratusRenderer.js";
 import { prefersStill } from "./ui/dom.js";
 import { createSettingsView } from "./ui/settingsView.js";
 import { createShelfView } from "./ui/shelfView.js";
@@ -21,12 +22,8 @@ import { onChange, settings } from "./settings.js";
 const canvas = document.querySelector("#stage");
 const loader = createLoader(document.querySelector("main"));
 
-function start() {
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-  });
+async function start() {
+  const renderer = await createStratusRenderer(canvas);
   const pixelRatio = () =>
     settings.quality === "low" ? 1 : Math.min(window.devicePixelRatio, 2);
   renderer.setPixelRatio(pixelRatio());
@@ -34,7 +31,7 @@ function start() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.5, 1000);
   const environment = createEnvironment(scene);
-  const sunAt = createSun(renderer, scene);
+  const sunAt = createSun(scene);
   let tvCorner;
   let shift = 0;
   let character;
@@ -75,10 +72,7 @@ function start() {
         : { x: tvCorner.position.x, z: tvCorner.position.z, radius: 7.2 };
     }
   }
-  const reflections = new THREE.PMREMGenerator(renderer).fromScene(
-    new RoomEnvironment(),
-    0.04,
-  ).texture;
+  const reflections = renderer.reflections;
   const texturesDone = new Promise((resolve) => {
     THREE.DefaultLoadingManager.onLoad = resolve;
     setTimeout(resolve, 12000);
@@ -136,8 +130,13 @@ function start() {
   const clock = new THREE.Timer();
   clock.connect(document);
   let elapsed = 0;
+  const perf = createPerfOverlay({
+    canvas,
+    stats: stratusStats(renderer),
+  });
 
   renderer.setAnimationLoop((now) => {
+    perf.begin();
     clock.update(now);
     const dt = Math.min(clock.getDelta(), 0.05);
     const still = prefersStill();
@@ -191,12 +190,9 @@ function start() {
       character.update(elapsed);
     }
     sunAt(camera.position.x);
+    perf.beforeRender();
     renderer.render(scene, camera);
-  });
-
-  canvas.addEventListener("webglcontextlost", (e) => {
-    e.preventDefault();
-    loader.fail("The 3D view stopped. Reload to bring it back.", e);
+    perf.end();
   });
 
   loadNatsuki(`${import.meta.env.BASE_URL}models/`, reflections).then(
@@ -256,16 +252,16 @@ const phone = window.matchMedia(
   "(pointer: coarse) and (hover: none) and (max-width: 900px), (pointer: coarse) and (hover: none) and (max-height: 500px)",
 );
 
-try {
-  if (phone.matches) {
-    loader.block(
-      "This site doesn't work on phones yet. you dont understand how hard that shit is.",
-    );
-    phone.addEventListener("change", () => location.reload());
-  } else start();
-} catch (error) {
+function failed(error) {
   loader.fail(
-    "This page needs WebGL. Turn on hardware acceleration or try another browser.",
+    "This page needs WebGPU. Try an up to date Chrome or Edge.",
     error,
   );
 }
+
+if (phone.matches) {
+  loader.block(
+    "This site doesn't work on phones yet. you dont understand how hard that shit is.",
+  );
+  phone.addEventListener("change", () => location.reload());
+} else start().catch(failed);

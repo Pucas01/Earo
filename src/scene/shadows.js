@@ -5,13 +5,9 @@ const FROM = new THREE.Vector3(-0.42, 1, 0.5).normalize();
 const REACH = 70;
 const SPAN = { side: 36, depth: 30 };
 
-export function createSun(renderer, scene) {
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+export function createSun(scene) {
   const light = new THREE.DirectionalLight("#ffffff", 0);
   light.castShadow = true;
-  light.shadow.mapSize.set(3072, 3072);
-  light.shadow.radius = 3;
   light.shadow.bias = -0.0004;
   light.shadow.normalBias = 0.02;
   Object.assign(light.shadow.camera, {

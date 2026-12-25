@@ -8,52 +8,6 @@ const PLUSH = { height: 3.1, x: -4.4, z: 1.5, turn: 0.28 };
 const BASE_DROP = 9.9 * 0.0087;
 const { degToRad: deg } = THREE.MathUtils;
 
-const vertex = `
-  #include <common>
-  #include <skinning_pars_vertex>
-  varying vec3 vNormalWorld, vView, vColour;
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    #ifdef USE_COLOR
-      vColour = color.rgb;
-    #else
-      vColour = vec3(1.0);
-    #endif
-    #include <beginnormal_vertex>
-    #include <skinbase_vertex>
-    #include <skinnormal_vertex>
-    #include <begin_vertex>
-    #include <skinning_vertex>
-    vec4 world = modelMatrix * vec4(transformed, 1.0);
-    vNormalWorld = normalize(mat3(modelMatrix) * objectNormal);
-    vView = cameraPosition - world.xyz;
-    gl_Position = projectionMatrix * viewMatrix * world;
-  }
-`;
-
-const fragment = `
-  uniform sampler2D map;
-  uniform float painted, stand;
-  varying vec3 vNormalWorld, vView, vColour;
-  varying vec2 vUv;
-  void main() {
-    vec3 base = painted > 0.5 ? texture2D(map, vUv).rgb : vColour;
-    base = mix(base, vec3(0.34, 0.56, 0.74), stand);
-    vec3 v = normalize(vView);
-    vec3 n = normalize(vNormalWorld) * (gl_FrontFacing ? 1.0 : -1.0);
-    vec3 key = normalize(vec3(-0.42, 0.62, 0.66));
-    float soft = clamp(dot(n, key) * 0.55 + 0.45, 0.0, 1.0);
-    vec3 sky = mix(vec3(0.5, 0.62, 0.62), vec3(0.72, 0.86, 1.05), n.y * 0.5 + 0.5);
-    vec3 col = base * (sky * 0.78 + vec3(0.95, 0.92, 0.86) * soft * soft);
-    col += (1.0 - base) * vec3(0.012, 0.024, 0.062);
-    col += vec3(0.55, 0.72, 1.0) * pow(max(dot(reflect(-key, n), v), 0.0), 16.0) * 0.22;
-    col += vec3(0.45, 0.75, 1.0) * pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.4;
-    gl_FragColor = vec4(col, 1.0);
-    #include <colorspace_fragment>
-  }
-`;
-
 const SWAY = [
   ...["L", "C", "R"].flatMap((tag, k) =>
     [0, 1, 2, 3].map((i) => ({
@@ -87,8 +41,7 @@ function repaint(model) {
     const { map } = node.material;
     node.frustumCulled = false;
     node.material = new THREE.ShaderMaterial({
-      vertexShader: vertex,
-      fragmentShader: fragment,
+      userData: { stratus: "painted" },
       side: THREE.DoubleSide,
       vertexColors: Boolean(node.geometry.attributes.color),
       uniforms: {

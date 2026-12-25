@@ -10,7 +10,8 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       120% 70% at 50% 108%,
       #b7ef6a 0 18%,
       rgb(120 214 140 / 0.75) 32%,
@@ -50,7 +51,8 @@
   aspect-ratio: 1;
   border: 1px solid rgb(255 255 255 / 0.75);
   border-radius: 50%;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       circle at 32% 28%,
       #fff 0 5%,
       rgb(255 255 255 / 0.35) 12%,
@@ -85,7 +87,8 @@
   width: 112px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(
+  background:
+    radial-gradient(
       ellipse 62% 36% at 50% 20%,
       #fff,
       rgb(255 255 255 / 0.15) 70%,
@@ -171,6 +174,14 @@
 .boot-percent {
   font-size: 14px;
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.boot-powered {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
   font-weight: 600;
 }
 
