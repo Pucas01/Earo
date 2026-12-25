@@ -253,8 +253,13 @@ const phone = window.matchMedia(
 );
 
 function failed(error) {
+  const chromium = navigator.userAgentData?.brands.some(
+    ({ brand }) => brand === "Chromium",
+  );
   loader.fail(
-    "This page needs WebGPU. Try an up to date Chrome or Edge.",
+    chromium
+      ? "This page needs WebGPU. Open chrome://flags, set these two to Enabled, then click Relaunch:\n#enable-unsafe-webgpu\n#enable-vulkan"
+      : "This page needs WebGPU. Try an up to date Chrome or Firefox.",
     error,
   );
 }

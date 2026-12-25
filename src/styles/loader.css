@@ -134,6 +134,7 @@
 
 #status-text {
   font-size: 15px;
+  white-space: pre-line;
 }
 
 .boot-bar {
