@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import createEngine from "./engine/engine.js";
+import { change, settings } from "../settings.js";
 
 const PROGRAM = {
   basic: 0,
@@ -43,22 +44,76 @@ const CLEAR = [0xd4 / 255, 0xf3 / 255, 0xff / 255];
 
 const ENVIRONMENT = { url: "data/room.f16.z", size: 256, levels: 6 };
 
+const BACKEND_NAMES = { webgpu: "WebGPU", webgl: "WebGL 2" };
+const WEBGPU_FAILED = "earo-webgpu-failed";
+
 let canvases = 0;
+let webGpu;
+
+async function probeWebGpu() {
+  try {
+    if (sessionStorage.getItem(WEBGPU_FAILED)) return false;
+    const adapter = await navigator.gpu?.requestAdapter();
+    const device = await adapter?.requestDevice();
+    device?.destroy();
+    return Boolean(device);
+  } catch {
+    return false;
+  }
+}
+
+export function webGpuAvailable() {
+  return (webGpu ??= probeWebGpu());
+}
+
+export function chooseBackend(backend) {
+  if (backend === "webgpu") sessionStorage.removeItem(WEBGPU_FAILED);
+  change({ renderer: backend });
+  location.reload();
+}
+
+async function startEngine(canvas, backend) {
+  try {
+    const engine = await createEngine();
+    const ready = await engine.ccall(
+      "sr_init",
+      "number",
+      ["string", "number", "number", "number"],
+      [
+        `#${canvas.id}`,
+        canvas.clientWidth || 1,
+        canvas.clientHeight || 1,
+        +(backend === "webgl"),
+      ],
+      { async: true },
+    );
+    return ready ? engine : null;
+  } catch (error) {
+    console.warn(`${BACKEND_NAMES[backend]} failed to start`, error);
+    return null;
+  }
+}
 
 export async function createStratusRenderer(canvas) {
   canvas.id ||= `stratus-${canvases++}`;
-  const engine = await createEngine();
-  const ready = await engine.ccall(
-    "sr_init",
-    "number",
-    ["string", "number", "number"],
-    [`#${canvas.id}`, canvas.clientWidth || 1, canvas.clientHeight || 1],
-    { async: true },
-  );
-  if (!ready) throw new Error("Stratus could not start WebGPU");
-  const renderer = new StratusRenderer(engine, canvas);
-  await renderer.loadEnvironment();
-  return renderer;
+  const order =
+    settings.renderer === "webgl" ? ["webgl", "webgpu"] : ["webgpu", "webgl"];
+  for (const backend of order) {
+    if (backend === "webgpu" && !(await webGpuAvailable())) continue;
+    const engine = await startEngine(canvas, backend);
+    if (engine) {
+      const renderer = new StratusRenderer(engine, canvas);
+      renderer.backend = backend;
+      await renderer.loadEnvironment();
+      return renderer;
+    }
+    if (backend === "webgpu") {
+      sessionStorage.setItem(WEBGPU_FAILED, "1");
+      location.reload();
+      return new Promise(() => {});
+    }
+  }
+  throw new Error("Stratus could not start WebGPU or WebGL 2");
 }
 
 class StratusRenderer {
@@ -795,6 +850,7 @@ class StratusRenderer {
     const memory = this.engine._sr_memory;
     return {
       ...this.totals,
+      backend: BACKEND_NAMES[this.backend],
       adapter: this.engine.ccall("sr_adapter", "string"),
       buffers: memory(0),
       textures: memory(1),

@@ -29,6 +29,14 @@ constexpr uint32_t kFrameFloats = 92;
 constexpr uint32_t kObjectFloats = 56;
 constexpr uint32_t kDrawWords = 17;
 constexpr uint32_t kSamples = 4;
+constexpr uint32_t kBoneFloats = 16;
+constexpr uint32_t kBonesPerRow = 256;
+constexpr uint32_t kBoneRows = 32;
+constexpr uint32_t kObjectsPerRow = 64;
+constexpr uint32_t kObjectRows = 64;
+constexpr uint32_t kTexelFloats = 4;
+constexpr uint32_t kBoneSlot = 5;
+constexpr uint32_t kObjectSlot = 6;
 
 std::unique_ptr<stratus::Device> s_device;
 stratus::CommandList* s_commands = nullptr;
@@ -51,9 +59,12 @@ bool s_passOpen = false;
 uint32_t s_width = 0;
 uint32_t s_height = 0;
 uint32_t s_samples = 1;
+bool s_webGl = false;
+stratus::TextureHandle s_boneData;
+stratus::TextureHandle s_objectData;
 
 stratus::ShaderHandle loadShader(const char* name, stratus::ShaderStage stage) {
-    const std::string path = std::string("/shaders/") + name + ".wgsl";
+    const std::string path = std::string("/shaders/") + name + (s_webGl ? ".spv" : ".wgsl");
     std::FILE* file = std::fopen(path.c_str(), "rb");
     if (!file) return {};
     std::string code;
@@ -117,6 +128,19 @@ bool createPipelines() {
     return true;
 }
 
+stratus::TextureHandle createData(uint32_t floatsPerRow, uint32_t rows) {
+    return s_device->createTexture({.format = stratus::TextureFormat::RGBA32F,
+                                    .width = floatsPerRow / kTexelFloats,
+                                    .height = rows});
+}
+
+void writeData(stratus::TextureHandle texture, const float* data, uint32_t floatsPerRow,
+               uint32_t rows) {
+    s_commands->updateTexture(
+        texture, {.width = floatsPerRow / kTexelFloats, .height = rows},
+        std::as_bytes(std::span(data, size_t{floatsPerRow} * rows)));
+}
+
 Target createTarget(uint32_t width, uint32_t height, uint32_t samples) {
     Target target;
     stratus::TextureDesc desc;
@@ -140,11 +164,12 @@ void destroyTarget(const Target& target) {
 
 extern "C" {
 
-EMSCRIPTEN_KEEPALIVE int sr_init(const char* selector, uint32_t width, uint32_t height) {
+EMSCRIPTEN_KEEPALIVE int sr_init(const char* selector, uint32_t width, uint32_t height, uint32_t webgl) {
     static std::string s_selector;
     s_selector = selector;
+    s_webGl = webgl != 0;
     s_device = stratus::createDevice(
-        {.backend = stratus::Backend::WebGPU,
+        {.backend = s_webGl ? stratus::Backend::OpenGLES : stratus::Backend::WebGPU,
          .window = {stratus::WindowSystem::HtmlCanvas, nullptr, s_selector.data()},
          .width = width,
          .height = height,
@@ -157,6 +182,11 @@ EMSCRIPTEN_KEEPALIVE int sr_init(const char* selector, uint32_t width, uint32_t 
             {.addressU = address, .addressV = address, .maxAnisotropy = 4.0f}));
     }
     if (!createPipelines()) return 0;
+    if (s_webGl) {
+        s_boneData = createData(kBonesPerRow * kBoneFloats, kBoneRows);
+        s_objectData = createData(kObjectsPerRow * kObjectFloats, kObjectRows);
+        if (!s_boneData || !s_objectData) return 0;
+    }
     s_reflection = createTarget(kReflectionSize, kReflectionSize, s_samples);
     s_shadow = createTarget(kShadowSize, kShadowSize, 1);
     return 1;
@@ -237,8 +267,13 @@ EMSCRIPTEN_KEEPALIVE int sr_begin(uint32_t width, uint32_t height, const float* 
     s_commands = s_device->beginFrame();
     s_passOpen = false;
     if (!s_commands) return 0;
-    s_bones = s_commands->writeTransient(std::as_bytes(std::span(bones, size_t{boneCount} * 16)),
-                                         stratus::BufferUsage::Storage);
+    if (s_webGl)
+        writeData(s_boneData, bones, kBonesPerRow * kBoneFloats,
+                  (boneCount + kBonesPerRow - 1) / kBonesPerRow);
+    else
+        s_bones = s_commands->writeTransient(
+            std::as_bytes(std::span(bones, size_t{boneCount} * kBoneFloats)),
+            stratus::BufferUsage::Storage);
     return 1;
 }
 
@@ -247,6 +282,9 @@ EMSCRIPTEN_KEEPALIVE void sr_pass(uint32_t kind, const float* frame, const float
                                   float r, float g, float b) {
     if (!s_commands) return;
     if (s_passOpen) s_commands->endRenderPass();
+    if (s_webGl && drawCount)
+        writeData(s_objectData, objects, kObjectsPerRow * kObjectFloats,
+                  (objectCount + kObjectsPerRow - 1) / kObjectsPerRow);
     const Target& target = kind == 0 ? s_shadow : kind == 1 ? s_reflection : s_main;
     stratus::RenderPassDesc pass;
     pass.target = target.color ? target.color : target.resolve;
@@ -259,12 +297,17 @@ EMSCRIPTEN_KEEPALIVE void sr_pass(uint32_t kind, const float* frame, const float
 
     const auto frameSlice = s_commands->writeTransient(
         std::as_bytes(std::span(frame, kFrameFloats)), stratus::BufferUsage::Uniform);
-    const auto objectSlice = s_commands->writeTransient(
-        std::as_bytes(std::span(objects, size_t{objectCount} * kObjectFloats)),
-        stratus::BufferUsage::Storage);
     s_commands->setUniformBuffer(0, frameSlice.buffer, frameSlice.offset);
-    s_commands->setBuffer(0, s_bones.buffer, s_bones.offset);
-    s_commands->setBuffer(1, objectSlice.buffer, objectSlice.offset);
+    if (s_webGl) {
+        s_commands->setTexture(kBoneSlot, s_boneData);
+        s_commands->setTexture(kObjectSlot, s_objectData);
+    } else {
+        const auto objectSlice = s_commands->writeTransient(
+            std::as_bytes(std::span(objects, size_t{objectCount} * kObjectFloats)),
+            stratus::BufferUsage::Storage);
+        s_commands->setBuffer(0, s_bones.buffer, s_bones.offset);
+        s_commands->setBuffer(1, objectSlice.buffer, objectSlice.offset);
+    }
     s_commands->setTexture(3, s_environment);
     s_commands->setSampler(3, s_samplers[0]);
     s_commands->setTexture(4, s_shadow.resolve);

@@ -105,10 +105,18 @@ export function createPerfOverlay({ canvas, stats }) {
 
 export function stratusStats(renderer) {
   return () => {
-    const { draws, objects, triangles, passes, adapter, buffers, textures } =
-      renderer.statistics();
+    const {
+      backend,
+      draws,
+      objects,
+      triangles,
+      passes,
+      adapter,
+      buffers,
+      textures,
+    } = renderer.statistics();
     return {
-      name: "Stratus (WebGPU)",
+      name: `Stratus (${backend})`,
       draws,
       objects,
       triangles,

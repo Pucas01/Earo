@@ -1,5 +1,5 @@
 const KEY = "earo-settings";
-const defaults = { volume: 1, quality: "high" };
+const defaults = { volume: 1, quality: "high", renderer: "webgpu" };
 const listeners = new Set();
 
 function read() {
@@ -11,6 +11,7 @@ function read() {
         ? Math.min(1, Math.max(0, volume))
         : defaults.volume,
       quality: saved?.quality === "low" ? "low" : defaults.quality,
+      renderer: saved?.renderer === "webgl" ? "webgl" : defaults.renderer,
     };
   } catch {
     return { ...defaults };

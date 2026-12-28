@@ -27,8 +27,6 @@ struct Object {
 };
 
 [[vk::binding(0, 3)]] ConstantBuffer<Frame> frame;
-[[vk::binding(0, 2)]] StructuredBuffer<float4> bones;
-[[vk::binding(1, 2)]] StructuredBuffer<Object> objects;
 static Object object;
 [[vk::binding(0, 0)]] Texture2D map0;
 [[vk::binding(1, 0)]] Texture2D map1;
@@ -41,6 +39,54 @@ static Object object;
 [[vk::binding(3, 1)]] SamplerState environmentSampler;
 
 static const float kEnvironmentMaxLod = 5.0;
+
+#ifdef SR_WEBGL
+[[vk::binding(5, 0)]] Texture2D<float4> boneData;
+[[vk::binding(6, 0)]] Texture2D<float4> objectData;
+static const uint kBoneRowTexels = 1024;
+static const uint kObjectsPerRow = 64;
+static const uint kObjectTexels = 14;
+#define SR_INSTANCE SV_VulkanInstanceID
+
+float4 boneTexel(uint index) {
+    return boneData.Load(int3(index % kBoneRowTexels, index / kBoneRowTexels, 0));
+}
+
+float4 objectTexel(uint index, uint member) {
+    uint column = index % kObjectsPerRow * kObjectTexels + member;
+    return objectData.Load(int3(column, index / kObjectsPerRow, 0));
+}
+
+float4x4 objectMatrix(uint index, uint member) {
+    return transpose(float4x4(objectTexel(index, member), objectTexel(index, member + 1),
+                              objectTexel(index, member + 2), objectTexel(index, member + 3)));
+}
+
+Object loadObject(uint index) {
+    Object loaded;
+    loaded.model = objectMatrix(index, 0);
+    loaded.normal = objectMatrix(index, 4);
+    loaded.color = objectTexel(index, 8);
+    loaded.params = objectTexel(index, 9);
+    loaded.extraA = objectTexel(index, 10);
+    loaded.extraB = objectTexel(index, 11);
+    loaded.flags = objectTexel(index, 12);
+    loaded.surface = objectTexel(index, 13);
+    return loaded;
+}
+#else
+[[vk::binding(0, 2)]] StructuredBuffer<float4> bones;
+[[vk::binding(1, 2)]] StructuredBuffer<Object> objects;
+#define SR_INSTANCE SV_InstanceID
+
+float4 boneTexel(uint index) {
+    return bones[index];
+}
+
+Object loadObject(uint index) {
+    return objects[index];
+}
+#endif
 
 struct Input {
     float3 position : ATTRIB0;
@@ -65,7 +111,8 @@ struct Varyings {
 
 float4x4 boneAt(float index) {
     uint first = (uint(index) + uint(object.flags.x) - 1) * 4;
-    return transpose(float4x4(bones[first], bones[first + 1], bones[first + 2], bones[first + 3]));
+    return transpose(float4x4(boneTexel(first), boneTexel(first + 1), boneTexel(first + 2),
+                              boneTexel(first + 3)));
 }
 
 Varyings transformVertex(Input input, float3 offset) {
@@ -92,15 +139,15 @@ Varyings transformVertex(Input input, float3 offset) {
     return output;
 }
 
-Varyings vsMain(Input input, uint instance : SV_InstanceID) {
-    object = objects[instance];
+Varyings vsMain(Input input, uint instance : SR_INSTANCE) {
+    object = loadObject(instance);
     Varyings output = transformVertex(input, float3(0.0, 0.0, 0.0));
     output.index = instance;
     return output;
 }
 
-Varyings vsOutline(Input input, uint instance : SV_InstanceID) {
-    object = objects[instance];
+Varyings vsOutline(Input input, uint instance : SR_INSTANCE) {
+    object = loadObject(instance);
     Varyings output = transformVertex(input, input.color.xyz * object.extraA.x * input.extra.x);
     output.index = instance;
     return output;
@@ -145,7 +192,7 @@ float3 applyFog(float3 color, float3 world) {
 }
 
 float4 psBasic(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float4 color = surfaceColor(input);
     return float4(applyFog(toSrgb(color.rgb), input.world), color.a);
@@ -158,7 +205,7 @@ float2 environmentBrdf(float roughness, float facing) {
 }
 
 float4 psStandard(Varyings input, bool front : SV_IsFrontFace) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     float3 emissive = map1.Sample(sampler1, input.uv).rgb * object.extraB.rgb;
     float2 material = map2.Sample(sampler2, input.uv).gb;
     clipPlane(input.world);
@@ -187,7 +234,7 @@ float4 psStandard(Varyings input, bool front : SV_IsFrontFace) : SV_Target {
 }
 
 float4 psToon(Varyings input, bool front : SV_IsFrontFace) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     float3 lit = map0.Sample(sampler0, input.uv).rgb;
     float3 shaded = map1.Sample(sampler1, input.uv).rgb;
     float shape = map2.Sample(sampler2, input.uv).g;
@@ -200,7 +247,7 @@ float4 psToon(Varyings input, bool front : SV_IsFrontFace) : SV_Target {
 }
 
 float4 psOutline(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     float3 lit = map0.Sample(sampler0, input.uv).rgb;
     clipPlane(input.world);
     dissolve(input.position.xy, object.extraA.y);
@@ -231,7 +278,7 @@ float fbm(float2 p) {
 }
 
 float4 psSky(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float time = object.flags.z;
     float3 zenith = object.color.rgb;
@@ -274,7 +321,7 @@ float4 psSky(Varyings input) : SV_Target {
 }
 
 float4 psHill(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float3 base = object.color.rgb;
     float3 crest = object.extraA.rgb;
@@ -287,7 +334,7 @@ float4 psHill(Varyings input) : SV_Target {
 }
 
 float4 psCity(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float3 tint = object.color.rgb;
     float3 n = normalize(input.normal);
@@ -304,7 +351,7 @@ float4 psCity(Varyings input) : SV_Target {
 }
 
 float4 psSeat(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float3 deep = object.color.rgb;
     float3 bright = object.extraA.rgb;
@@ -320,7 +367,7 @@ float4 psSeat(Varyings input) : SV_Target {
 }
 
 float4 psBubble(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float3 n = normalize(input.normal);
     float3 v = normalize(frame.camera.xyz - input.world);
@@ -332,7 +379,7 @@ float4 psBubble(Varyings input) : SV_Target {
 }
 
 float4 psWater(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     float time = object.flags.z;
     float2 p = input.world.xz;
     float2 wave = float2(noise(p * 0.75 + float2(time * 0.35, 0.0)) - 0.5,
@@ -358,14 +405,14 @@ float unpackDepth(float4 packed) {
 }
 
 float4 psDepth(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     float4 packed = frac(input.position.z * float4(1.0, 255.0, 65025.0, 16581375.0));
     packed -= packed.yzww * float4(1.0 / 255.0, 1.0 / 255.0, 1.0 / 255.0, 0.0);
     return packed;
 }
 
 float4 psCatcher(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float shaded = 0.0;
     if (frame.shadow.x > 0.5) {
@@ -404,7 +451,7 @@ float stripHash(float n) {
 }
 
 float4 psBackdrop(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float time = object.flags.z;
     float aspect = object.flags.w;
@@ -438,7 +485,7 @@ float4 psBackdrop(Varyings input) : SV_Target {
 }
 
 float4 psPainted(Varyings input, bool front : SV_IsFrontFace) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     float3 sampled = map0.Sample(sampler0, input.uv).rgb;
     clipPlane(input.world);
     float3 base = object.extraA.x > 0.5 ? sampled : lerp(float3(1.0, 1.0, 1.0), input.color.rgb, object.flags.y);
@@ -466,7 +513,7 @@ float3 phong(float3 normal, float3 view, float3 toward, float3 light, float3 dif
 }
 
 float4 psStage(Varyings input, bool front : SV_IsFrontFace) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     float3 baked = map1.Sample(sampler1, input.uv2).rgb;
     clipPlane(input.world);
     float4 color = surfaceColor(input);
@@ -482,7 +529,7 @@ float4 psStage(Varyings input, bool front : SV_IsFrontFace) : SV_Target {
 }
 
 float4 psPvToon(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     clipPlane(input.world);
     float4 color = surfaceColor(input);
     float3 normal = normalize(input.normal);
@@ -497,7 +544,7 @@ float4 psPvToon(Varyings input) : SV_Target {
 }
 
 float4 psPvWater(Varyings input) : SV_Target {
-    object = objects[uint(input.index + 0.5)];
+    object = loadObject(uint(input.index + 0.5));
     float time = object.extraA.x;
     float2 first = map0.Sample(sampler0, input.uv * 2.2 + float2(time * 0.05, time * 0.035)).rg * 2.0 - 1.0;
     float2 second = map0.Sample(sampler0, input.uv * 2.8 - float2(time * 0.04, -time * 0.045)).rg * 2.0 - 1.0;

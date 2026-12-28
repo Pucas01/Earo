@@ -154,6 +154,22 @@
   grid-column: 1 / -1;
 }
 
+.settings-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #2b5a0a;
+  font-size: 14px;
+}
+
+.settings-choice input:disabled {
+  cursor: not-allowed;
+}
+
+.settings-choice input:disabled + span {
+  border-style: dashed;
+  color: #4d6070;
+}
+
 .settings-choice {
   position: relative;
   flex: 1;

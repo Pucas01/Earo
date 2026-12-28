@@ -9,7 +9,10 @@ import { createGuestbookView } from "./ui/guestbookView.js";
 import { createLoader } from "./ui/loader.js";
 import { createMangaView } from "./ui/mangaView.js";
 import { createPerfOverlay, stratusStats } from "./ui/perfOverlay.js";
-import { createStratusRenderer } from "./render/stratusRenderer.js";
+import {
+  createStratusRenderer,
+  webGpuAvailable,
+} from "./render/stratusRenderer.js";
 import { prefersStill } from "./ui/dom.js";
 import { createSettingsView } from "./ui/settingsView.js";
 import { createShelfView } from "./ui/shelfView.js";
@@ -110,7 +113,11 @@ async function start() {
   });
   new ResizeObserver(resize).observe(canvas);
   resize();
-  createSettingsView({ container });
+  createSettingsView({
+    container,
+    backend: renderer.backend,
+    webGpu: await webGpuAvailable(),
+  });
   onChange(() => {
     renderer.setPixelRatio(pixelRatio());
     resize();
@@ -253,13 +260,8 @@ const phone = window.matchMedia(
 );
 
 function failed(error) {
-  const chromium = navigator.userAgentData?.brands.some(
-    ({ brand }) => brand === "Chromium",
-  );
   loader.fail(
-    chromium
-      ? "This page needs WebGPU. Open chrome://flags, set these two to Enabled, then click Relaunch:\n#enable-unsafe-webgpu\n#enable-vulkan"
-      : "This page needs WebGPU. Try an up to date Chrome or Firefox.",
+    "This page needs WebGPU or WebGL 2. Try an up to date Chrome or Firefox.",
     error,
   );
 }

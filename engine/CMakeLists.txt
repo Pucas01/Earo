@@ -11,6 +11,7 @@ set(CMAKE_CXX_STANDARD 20)
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
+set(STRATUS_WEBGL ON CACHE BOOL "" FORCE)
 add_subdirectory("${STRATUS_DIR}" stratus EXCLUDE_FROM_ALL)
 
 set(source "${CMAKE_CURRENT_SOURCE_DIR}/shaders/scene.hlsl")
@@ -29,6 +30,14 @@ foreach(entry vsMain:vertex vsOutline:vertex psBasic:fragment psStandard:fragmen
         COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/shaders"
         COMMAND "${SLANGC}" "${source}" -target wgsl -entry ${name} -stage ${stage}
                 -matrix-layout-column-major -o "${output}"
+        DEPENDS "${source}"
+        VERBATIM)
+    list(APPEND shaders "${output}")
+    set(output "${CMAKE_CURRENT_BINARY_DIR}/shaders/${name}.spv")
+    add_custom_command(
+        OUTPUT "${output}"
+        COMMAND "${SLANGC}" "${source}" -target spirv -profile spirv_1_5 -fvk-use-entrypoint-name
+                -DSR_WEBGL -entry ${name} -stage ${stage} -matrix-layout-column-major -o "${output}"
         DEPENDS "${source}"
         VERBATIM)
     list(APPEND shaders "${output}")
